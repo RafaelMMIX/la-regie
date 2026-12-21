@@ -236,8 +236,21 @@ document.querySelectorAll('[data-bientot]').forEach(a => a.addEventListener('cli
     requestAnimationFrame(pas);
   }
 
-  // Le site lit ses propres fichiers et compte
+  // Le serveur compte tous les fichiers de code du site (stats-site.php) ;
+  // s'il ne répond pas, le site lit lui-même sa petite liste de fichiers.
   async function calculer() {
+    try {
+      const r = await fetch('stats-site.php', { cache: 'no-cache' });
+      const s = r.ok ? await r.json() : null;
+      if (s && s.fichiers) {
+        compter($('#stat-pages'), s.pages);
+        compter($('#stat-lignes'), s.lignes);
+        compter($('#stat-poids'), Math.round(s.octets / 1024), ' Ko');
+        compter($('#stat-fichiers'), s.fichiers);
+        if (s.maj) $('#stat-maj').textContent = new Date(s.maj).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+        return;
+      }
+    } catch (e) { /* on passe au plan B */ }
     let lignes = 0, octets = 0, dernier = 0, lus = 0;
     await Promise.all(SITE.fichiers.map(async f => {
       try {
