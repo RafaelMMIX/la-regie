@@ -1,0 +1,92 @@
+/* Verdict — sondage du chat pour OBS (source navigateur 1920 × 1080, fond transparent) */
+html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+* { box-sizing: border-box; }
+:root { --accent: #9147ff; --k: 1; }
+[hidden] { display: none !important; }
+#hint { position: fixed; left: 50%; top: 50%; translate: -50% -50%; font: 600 28px/1.4 'Fredoka', sans-serif; color: #fff; background: rgba(0,0,0,.75); padding: 20px 30px; border-radius: 16px; text-align: center; }
+#scene { position: fixed; inset: 0; pointer-events: none; }
+
+/* ---------- Place à l'écran ---------- */
+.sondage { position: absolute; width: 720px; padding: 26px 30px 22px; transform: scale(var(--k)); animation: entre .6s cubic-bezier(.2,1.3,.4,1) both; }
+[data-pos="hg"] .sondage { left: 60px; top: 60px; transform-origin: 0 0; }
+[data-pos="hd"] .sondage { right: 60px; top: 60px; transform-origin: 100% 0; }
+[data-pos="bg"] .sondage { left: 60px; bottom: 60px; transform-origin: 0 100%; }
+[data-pos="bd"] .sondage { right: 60px; bottom: 60px; transform-origin: 100% 100%; }
+[data-pos="centre"] .sondage { left: 50%; top: 50%; margin: -260px 0 0 -360px; transform-origin: 50% 50%; }
+.sondage.sort { animation: part .45s ease-in both; }
+@keyframes entre { from { opacity: 0; translate: 0 30px; } }
+@keyframes part { to { opacity: 0; translate: 0 20px; } }
+
+/* ---------- Contenu ---------- */
+.tete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.etiquette { font-size: 22px; padding: 4px 16px; text-transform: uppercase; letter-spacing: .08em; }
+.chrono { display: flex; align-items: center; gap: 10px; font-size: 26px; font-variant-numeric: tabular-nums; }
+.chrono i { --p: 100%; width: 30px; height: 30px; border-radius: 50%; background: conic-gradient(var(--accent) var(--p), rgba(128,128,128,.25) 0); }
+.presque .chrono b { animation: battre .5s ease-in-out infinite alternate; color: #ff3b30; }
+@keyframes battre { to { scale: 1.15; } }
+.fini .chrono i { display: none; }
+.question { font-size: 42px; line-height: 1.12; margin-bottom: 18px; }
+.choix { display: grid; gap: 12px; }
+.ligne { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 18px; overflow: hidden; transition: opacity .4s, transform .4s; }
+.ligne .fond { position: absolute; inset: 0; z-index: 0; }
+.ligne .rempli { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--c); opacity: .35; transition: width .6s cubic-bezier(.3,1.1,.5,1); }
+.ligne > span:not(.fond) { position: relative; z-index: 1; }
+.num { font-size: 22px; padding: 2px 10px; flex-shrink: 0; background: var(--c); color: #fff; }
+.texte { flex: 1; font-size: 30px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pct { font-size: 28px; font-variant-numeric: tabular-nums; }
+.pied { display: flex; justify-content: space-between; gap: 16px; margin-top: 16px; font-size: 22px; opacity: .85; }
+.aide b { margin-right: 4px; }
+.fini .aide { visibility: hidden; }
+.verdict { display: none; margin-top: 16px; font-size: 38px; text-align: center; line-height: 1.15; }
+.verdict small { display: block; font-size: 18px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; margin-bottom: 4px; }
+.fini .verdict { display: block; animation: verdict .6s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes verdict { from { opacity: 0; scale: .6; } }
+.ligne.perd { opacity: .45; }
+.ligne.gagne { transform: scale(1.03); }
+.ligne.gagne .rempli { opacity: .6; }
+
+/* ================= Thème rflh ================= */
+[data-theme="rflh"] .sondage { background: #fffaf1; color: #3e3428; border: 7px solid #3e3428; border-radius: 30px; box-shadow: 12px 12px 0 #3e3428; font-family: 'Fredoka', sans-serif; font-weight: 600; }
+[data-theme="rflh"] .question, [data-theme="rflh"] .verdict { font-family: 'Bagel Fat One', sans-serif; font-weight: 400; }
+[data-theme="rflh"] .etiquette { background: var(--accent); color: #fff; border: 4px solid #3e3428; border-radius: 12px; font-family: 'Bagel Fat One', sans-serif; font-weight: 400; rotate: -3deg; letter-spacing: .02em; }
+[data-theme="rflh"] .ligne { background: #f5ead9; border: 4px solid #3e3428; border-radius: 16px; }
+[data-theme="rflh"] .num { border: 3px solid #3e3428; border-radius: 9px; font-weight: 700; }
+[data-theme="rflh"] .chrono i { border: 3px solid #3e3428; }
+[data-theme="rflh"] .ligne.gagne { box-shadow: 5px 5px 0 #3e3428; background: #ffd23f; }
+
+/* ================= Thème Bulles (comme TalkBox) ================= */
+[data-theme="bulles"] .sondage { background: rgba(18, 18, 28, .88); color: #fff; border-radius: 38px 38px 38px 12px; border-left: 9px solid var(--accent); box-shadow: 0 14px 40px rgba(0, 0, 0, .4); font-family: 'Nunito', sans-serif; font-weight: 800; }
+[data-theme="bulles"] .question, [data-theme="bulles"] .verdict { font-weight: 900; }
+[data-theme="bulles"] .etiquette { background: var(--accent); border-radius: 999px; font-weight: 900; font-size: 19px; }
+[data-theme="bulles"] .ligne { background: rgba(255, 255, 255, .07); border-radius: 22px 22px 22px 8px; }
+[data-theme="bulles"] .num { border-radius: 999px; font-weight: 900; }
+
+/* ================= Thème néon ================= */
+[data-theme="neon"] .sondage { background: rgba(8, 4, 20, .92); color: #fff; border: 4px solid var(--accent); border-radius: 24px; box-shadow: 0 0 24px var(--accent), inset 0 0 22px color-mix(in srgb, var(--accent) 40%, transparent); font-family: 'Rajdhani', sans-serif; font-weight: 700; }
+[data-theme="neon"] .question { font-size: 44px; text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 70%, transparent); }
+[data-theme="neon"] .etiquette { color: #fff; background: #080414; border: 3px solid var(--accent); border-radius: 999px; text-shadow: 0 0 10px var(--accent); box-shadow: 0 0 14px var(--accent); }
+[data-theme="neon"] .ligne { border: 2px solid var(--c); border-radius: 12px; box-shadow: 0 0 10px color-mix(in srgb, var(--c) 50%, transparent); }
+[data-theme="neon"] .num { background: transparent; color: var(--c); border: 2px solid var(--c); border-radius: 8px; text-shadow: 0 0 8px var(--c); }
+[data-theme="neon"] .verdict { text-shadow: 0 0 8px #fff, 0 0 22px var(--accent); }
+
+/* ================= Thème rétro ================= */
+[data-theme="retro"] .sondage { background: #0d170d; color: #a6ffa6; border: 6px solid #a6ffa6; box-shadow: 10px 10px 0 #000; font-family: 'Press Start 2P', monospace; font-weight: 400; }
+[data-theme="retro"] .question { font-size: 26px; line-height: 1.5; }
+[data-theme="retro"] .etiquette { color: #ffd23f; border: 4px solid #a6ffa6; font-size: 15px; padding: 7px 10px; }
+[data-theme="retro"] .chrono { font-size: 18px; } [data-theme="retro"] .chrono i { border-radius: 0; }
+[data-theme="retro"] .ligne { border: 4px solid #a6ffa6; }
+[data-theme="retro"] .rempli { transition-timing-function: steps(6); background: repeating-linear-gradient(90deg, var(--c) 0 14px, transparent 14px 20px); opacity: .5; }
+[data-theme="retro"] .num { font-size: 14px; padding: 8px; color: #0d170d; }
+[data-theme="retro"] .texte { font-size: 18px; } [data-theme="retro"] .pct { font-size: 17px; }
+[data-theme="retro"] .pied { font-size: 13px; line-height: 1.8; }
+[data-theme="retro"] .verdict { font-size: 24px; color: #ffd23f; line-height: 1.5; }
+[data-theme="retro"] .verdict small { font-size: 12px; }
+
+/* ================= Thème minimal ================= */
+[data-theme="minimal"] .sondage { background: rgba(20, 22, 28, .86); color: #fff; border-radius: 24px; border-left: 9px solid var(--accent); box-shadow: 0 18px 50px rgba(0, 0, 0, .35); backdrop-filter: blur(8px); font-family: 'Inter', sans-serif; font-weight: 700; }
+[data-theme="minimal"] .question { font-weight: 800; letter-spacing: -.015em; font-size: 38px; }
+[data-theme="minimal"] .etiquette { background: var(--accent); border-radius: 999px; font-size: 15px; font-weight: 800; letter-spacing: .12em; }
+[data-theme="minimal"] .ligne { background: rgba(255, 255, 255, .07); border-radius: 14px; }
+[data-theme="minimal"] .num { border-radius: 8px; font-weight: 800; font-size: 18px; }
+[data-theme="minimal"] .texte { font-size: 27px; }
+[data-theme="minimal"] .verdict { font-weight: 800; }

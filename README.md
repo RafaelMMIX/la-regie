@@ -23,6 +23,8 @@
 <a href="regie/ovation"><img src="docs/outil-ovation.png" alt="Ovation : des alertes pour chaque soutien" width="100%"></a>
 <a href="regie/pssst"><img src="docs/outil-pssst.png" alt="Pssst : des messages qui surgissent au hasard" width="100%"></a>
 <a href="regie/big-up"><img src="docs/outil-big-up.png" alt="Big Up : tes partenaires sur ton live" width="100%"></a>
+<a href="regie/crescendo"><img src="docs/outil-crescendo.png" alt="Crescendo : une jauge d'objectif qui monte toute seule" width="100%"></a>
+<a href="regie/verdict"><img src="docs/outil-verdict.png" alt="Verdict : un sondage lancé depuis ton chat" width="100%"></a>
 
 <div align="center">
 
@@ -59,7 +61,7 @@ Le code est public pour que tu puisses vérifier toi-même. Ce sont de **simples
 |:---:|---|
 | 🙈 | **Aucun compte.** Le chat Twitch est lu en mode invité, comme quand tu regardes un stream sans être connecté. Les outils ne peuvent rien écrire dans ton chat. |
 | 📭 | **Aucune donnée envoyée à rflh.fr.** Tes réglages sont dans ton lien OBS. Pas de pub, pas de pisteur. |
-| 🔑 | **Connexions seulement si tu veux :** QueueBeat (Spotify + Twitch) et Ovation (follows et points, en lecture seule). La clé reste dans **ton** lien. |
+| 🔑 | **Connexions seulement si tu veux :** QueueBeat (Spotify + Twitch), Ovation (follows et points) et Crescendo (nombre de followers), en lecture seule. La clé reste dans **ton** lien. |
 
 <details>
 <summary><b>Voir la liste des sites contactés</b></summary>
@@ -67,11 +69,11 @@ Le code est public pour que tu puisses vérifier toi-même. Ce sont de **simples
 
 | Site | Pourquoi | Outils |
 |---|---|---|
-| `irc-ws.chat.twitch.tv` | lire le chat, en invité | TalkBox, Strike a Pause, Ovation, Big Up (commande, si tu l'actives) |
+| `irc-ws.chat.twitch.tv` | lire le chat, en invité | TalkBox, Strike a Pause, Ovation, Crescendo, Verdict, Big Up (commande, si tu l'actives) |
 | `static-cdn.jtvnw.net` | emotes et badges Twitch | TalkBox, Strike a Pause |
 | `betterttv.net`, `7tv.io`, `frankerfacez.com` | emotes BTTV, 7TV, FFZ | TalkBox |
 | `decapi.me` | photo de profil Twitch (alertes, partenaires sans logo) | Ovation, Big Up |
-| `id.twitch.tv`, `api.twitch.tv`, `eventsub.wss.twitch.tv` | seulement si tu connectes Twitch | Ovation, QueueBeat |
+| `id.twitch.tv`, `api.twitch.tv`, `eventsub.wss.twitch.tv` | seulement si tu connectes Twitch | Ovation, Crescendo (followers), QueueBeat |
 | `accounts.spotify.com`, `api.spotify.com` | lire ta musique | QueueBeat |
 | `fonts.googleapis.com` | les polices | tous |
 
@@ -103,7 +105,7 @@ Oui, avec tout logiciel qui a une source « Navigateur » (ou « Browser Source 
 <details>
 <summary><b>Et sur YouTube ?</b></summary>
 <br>
-Strike a Pause (sans la case du chat), Pssst et Big Up marchent déjà. TalkBox, QueueBeat et Ovation sont pour Twitch.
+Strike a Pause (sans la case du chat), Pssst et Big Up marchent déjà. TalkBox, QueueBeat, Ovation, Crescendo et Verdict sont pour Twitch.
 </details>
 
 <details>
@@ -147,6 +149,8 @@ Un outil qui bug, un réglage introuvable, une idée ou juste un petit mot : **e
 | [`regie/ovation`](regie/ovation) | 👏 Ovation |
 | [`regie/pssst`](regie/pssst) | 🤫 Pssst |
 | [`regie/big-up`](regie/big-up) | 🙌 Big Up |
+| [`regie/crescendo`](regie/crescendo) | 📈 Crescendo |
+| [`regie/verdict`](regie/verdict) | 🗳️ Verdict |
 | [`regie/commun`](regie/commun) | 🎨 la personnalisation, partagée par tous les outils |
 | [`regie/ils-lutilisent`](regie/ils-lutilisent) | 📺 le bandeau « Ils utilisent La Régie » (PHP) |
 | [`regie/index.html`](regie/index.html) | 🎛️ la page de La Régie |
