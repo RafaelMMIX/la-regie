@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Strike a Pause — écran de live</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Patrick+Hand&family=Fredoka:wght@500;700&family=Inter:wght@500;800&family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&family=VT323&display=swap">
+  <link rel="stylesheet" href="ecran.css">
+</head>
+<body>
+  <div id="scene">
+    <div id="deco" aria-hidden="true"></div>
+    <div id="jeton" aria-hidden="true" hidden></div>
+    <main id="centre">
+      <p class="surtitre" id="surtitre"></p>
+      <h1 id="titre"></h1>
+      <div class="pilule" id="compteur" hidden></div>
+      <div class="jauge" id="jauge" hidden><span id="remplissage"></span></div>
+      <p class="sous" id="sous"></p>
+      <p class="raid" id="raid" hidden></p>
+      <ul class="liens" id="liens"></ul>
+    </main>
+    <aside id="chat" hidden>
+      <div class="chat-tete"><span class="point"></span><span id="chat-titre">Le chat</span></div>
+      <div class="chat-liste" id="chat-liste"></div>
+    </aside>
+    <div id="bandeau" hidden><span class="bandeau-tag">INFO</span><p id="bandeau-texte"></p></div>
+  </div>
+  <script src="../talkbox/parser.js"></script>
+  <script src="ecran.js"></script>
+</body>
+</html>

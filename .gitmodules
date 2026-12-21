@@ -1,0 +1,3 @@
+[submodule "queuebeat"]
+	path = queuebeat
+	url = https://github.com/RafaelMMIX/queuebeat.git

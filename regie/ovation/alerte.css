@@ -1,0 +1,88 @@
+/* Ovation — alertes pour OBS (source navigateur 1920 × 1080, fond transparent) */
+html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+* { box-sizing: border-box; }
+:root { --accent: #9147ff; --k: 1; }
+[hidden] { display: none !important; }
+
+#scene { position: fixed; inset: 0; display: flex; justify-content: center; padding: 70px 60px; pointer-events: none; }
+[data-pos="haut"] #scene { align-items: flex-start; }
+[data-pos="centre"] #scene { align-items: center; }
+[data-pos="bas"] #scene { align-items: flex-end; padding-bottom: 110px; }
+
+#hint { position: fixed; left: 50%; top: 50%; translate: -50% -50%; font: 600 28px/1.4 'Fredoka', sans-serif; color: #fff; background: rgba(0,0,0,.75); padding: 20px 30px; border-radius: 16px; text-align: center; }
+
+/* ---------- La carte d'alerte ---------- */
+.alerte { position: relative; display: flex; align-items: center; gap: calc(28px * var(--k)); max-width: 1500px; transform: scale(var(--k)); transform-origin: center top; }
+[data-pos="bas"] .alerte { transform-origin: center bottom; }
+[data-pos="centre"] .alerte { transform-origin: center; }
+.alerte .avatar { flex-shrink: 0; width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; font-size: 70px; overflow: hidden; position: relative; }
+.alerte .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.alerte .avatar .ico { position: absolute; right: -6px; bottom: -6px; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; font-size: 34px; }
+.alerte .texte { min-width: 0; }
+.alerte .titre { font-size: 30px; letter-spacing: .04em; text-transform: uppercase; }
+.alerte .nom { font-size: 72px; line-height: 1.02; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 1150px; }
+.alerte .detail { font-size: 34px; margin-top: 4px; }
+.alerte .detail b { color: var(--accent); }
+.alerte .message { font-size: 28px; margin-top: 10px; max-width: 1050px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; opacity: .9; }
+
+/* Entrée / sortie (le thème choisit l'animation) */
+.alerte { animation: entree-pop .7s cubic-bezier(.2,1.5,.4,1) both; }
+.alerte.sort { animation: sortie .45s ease-in both; }
+@keyframes entree-pop { 0% { opacity: 0; transform: scale(calc(var(--k) * .4)) rotate(-8deg); } 100% { opacity: 1; transform: scale(var(--k)) rotate(0); } }
+@keyframes sortie { to { opacity: 0; transform: scale(calc(var(--k) * .85)) translateY(-30px); } }
+
+/* ---------- Thème rflh (le style du site) ---------- */
+[data-theme="rflh"] .alerte { background: #fffaf1; color: #3e3428; border: 8px solid #3e3428; border-radius: 34px; box-shadow: 14px 14px 0 #3e3428; padding: 26px 46px 26px 30px; font-family: 'Fredoka', sans-serif; }
+[data-theme="rflh"] .alerte .avatar { border: 7px solid #3e3428; background: var(--accent); color: #fff; font: 700 70px 'Fredoka', sans-serif; }
+[data-theme="rflh"] .alerte .avatar .ico { background: #ffd23f; border: 5px solid #3e3428; }
+[data-theme="rflh"] .alerte .titre { font-weight: 700; color: #fff; background: var(--accent); display: inline-block; padding: 2px 16px; border-radius: 12px; border: 4px solid #3e3428; rotate: -2deg; }
+[data-theme="rflh"] .alerte .nom { font-family: 'Bagel Fat One', sans-serif; margin-top: 6px; }
+[data-theme="rflh"] .alerte .detail { font-weight: 600; }
+[data-theme="rflh"] .alerte .detail b { color: #3e3428; background: #ffd23f; padding: 0 10px; border-radius: 8px; }
+
+/* ---------- Thème néon ---------- */
+[data-theme="neon"] .alerte { background: rgba(8,4,20,.92); color: #fff; border: 4px solid var(--accent); border-radius: 22px; padding: 26px 46px 26px 30px; font-family: 'Rajdhani', sans-serif;
+  box-shadow: 0 0 24px var(--accent), inset 0 0 24px color-mix(in srgb, var(--accent) 45%, transparent); animation-name: entree-neon; animation-duration: .9s; animation-timing-function: linear; }
+[data-theme="neon"] .alerte .avatar { border: 4px solid var(--accent); box-shadow: 0 0 18px var(--accent); background: #120a26; font: 700 70px 'Rajdhani', sans-serif; }
+[data-theme="neon"] .alerte .avatar .ico { background: #120a26; border: 3px solid var(--accent); }
+[data-theme="neon"] .alerte .titre { font-weight: 700; color: var(--accent); text-shadow: 0 0 12px var(--accent); }
+[data-theme="neon"] .alerte .nom { font-weight: 700; font-size: 80px; padding-right: 14px; text-shadow: 0 0 6px #fff, 0 0 22px var(--accent), 0 0 44px var(--accent); }
+[data-theme="neon"] .alerte .detail { font-weight: 600; }
+[data-theme="neon"] .alerte .detail b { color: #fff; text-shadow: 0 0 14px var(--accent); }
+@keyframes entree-neon {
+  0% { opacity: 0; transform: scale(var(--k)); } 10% { opacity: 1; } 14% { opacity: .1; } 22% { opacity: 1; } 26% { opacity: .3; } 34%, 100% { opacity: 1; transform: scale(var(--k)); }
+}
+
+/* ---------- Thème rétro (pixel) ---------- */
+[data-theme="retro"] .alerte { background: #0d170d; color: #a6ffa6; border: 6px solid #a6ffa6; border-radius: 0; padding: 26px 40px 26px 30px; font-family: 'Press Start 2P', monospace;
+  box-shadow: 10px 10px 0 #000, inset 0 0 0 4px #0d170d, inset 0 0 0 8px #3f7f3f; animation-name: entree-retro; animation-duration: .5s; animation-timing-function: steps(5); }
+[data-theme="retro"] .alerte .avatar { border-radius: 0; border: 6px solid #a6ffa6; background: #1f3a1f; font: 400 56px 'Press Start 2P', monospace; image-rendering: pixelated; }
+[data-theme="retro"] .alerte .avatar .ico { border-radius: 0; background: #0d170d; border: 4px solid #a6ffa6; font-size: 28px; }
+[data-theme="retro"] .alerte .titre { font-size: 22px; color: #ffd23f; animation: clignote 1s steps(2) infinite; }
+[data-theme="retro"] .alerte .nom { font-size: 46px; line-height: 1.4; }
+[data-theme="retro"] .alerte .detail { font-size: 22px; line-height: 1.6; }
+[data-theme="retro"] .alerte .detail b { color: #ffd23f; }
+[data-theme="retro"] .alerte .message { font-size: 18px; line-height: 1.6; }
+@keyframes entree-retro { from { opacity: 0; transform: translateY(-120px) scale(var(--k)); } to { opacity: 1; transform: scale(var(--k)); } }
+@keyframes clignote { 50% { opacity: 0; } }
+
+/* ---------- Thème minimal ---------- */
+[data-theme="minimal"] .alerte { background: rgba(20,22,28,.82); color: #fff; border-radius: 26px; padding: 22px 42px 22px 24px; font-family: 'Inter', sans-serif; backdrop-filter: blur(8px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.35); border-left: 10px solid var(--accent); animation-name: entree-minimal; animation-duration: .6s; animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+[data-theme="minimal"] .alerte .avatar { width: 130px; height: 130px; background: var(--accent); font: 800 60px 'Inter', sans-serif; }
+[data-theme="minimal"] .alerte .avatar .ico { width: 54px; height: 54px; font-size: 28px; background: #fff; }
+[data-theme="minimal"] .alerte .titre { font-weight: 800; font-size: 24px; color: var(--accent); filter: brightness(1.35); }
+[data-theme="minimal"] .alerte .nom { font-weight: 800; font-size: 64px; letter-spacing: -.02em; }
+[data-theme="minimal"] .alerte .detail { font-weight: 500; opacity: .9; }
+[data-theme="minimal"] .alerte .detail b { color: #fff; }
+@keyframes entree-minimal { from { opacity: 0; transform: translateY(40px) scale(var(--k)); } to { opacity: 1; transform: scale(var(--k)); } }
+
+/* ---------- Confettis (gros événements) ---------- */
+.confetti { position: fixed; top: -40px; width: 16px; height: 26px; border-radius: 4px; pointer-events: none; animation: tombe linear forwards; }
+@keyframes tombe { to { transform: translate(var(--dx), 1200px) rotate(var(--r)); } }
+
+/* Barre de durée en bas de la carte */
+.alerte .duree { position: absolute; left: 30px; right: 30px; bottom: 10px; height: 6px; border-radius: 3px; background: var(--accent); transform-origin: left; animation: duree linear forwards; opacity: .8; }
+[data-theme="retro"] .alerte .duree { border-radius: 0; background: #a6ffa6; }
+[data-theme="rflh"] .alerte .duree { bottom: 8px; background: #3e3428; opacity: .25; }
+@keyframes duree { from { transform: scaleX(1); } to { transform: scaleX(0); } }

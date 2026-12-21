@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Régie — outils gratuits pour streamers | rflh.fr</title>
+  <meta name="description" content="La Régie : les outils gratuits de rflh.fr pour embellir ton live Twitch dans OBS. TalkBox (chat stylé) et QueueBeat (musique Spotify et song requests).">
+  <link rel="canonical" href="https://www.rflh.fr/regie/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="rflh.fr">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://www.rflh.fr/regie/">
+  <meta property="og:title" content="La Régie : outils gratuits pour streamers">
+  <meta property="og:description" content="TalkBox (chat Twitch stylé) et QueueBeat (musique Spotify) : des overlays OBS gratuits, sans compte.">
+  <meta property="og:image" content="https://www.rflh.fr/regie/img/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#2a211a">
+  <link rel="icon" href="img/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Patrick+Hand&family=Fredoka:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script>try{if(sessionStorage.getItem('rflh-transition')){document.documentElement.classList.add('arrivee');window.rgArrivee=true}}catch(e){}</script>
+  <style>
+    :root {
+      --bg: #f5ead9; --ink: #3e3428; --card: #fffaf1;
+      --desk: #2a211a; --desk2: #352a21; --bezel: #1b1510; --label: #c9b9a4;
+      --violet: #9147ff; --rose: #ff5fa2; --jaune: #ffd23f; --vert: #2ecc71; --bleu: #3da5ff; --rouge: #ff3b30;
+      --mono: 'Space Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: 'Fredoka', system-ui, sans-serif; font-size: 17px;
+      background-image: radial-gradient(rgba(62, 52, 40, .09) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- Barre du haut ---------- */
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 0 0; flex-wrap: wrap; }
+    .back { font-weight: 600; text-decoration: none; opacity: .7; }
+    .back:hover { opacity: 1; }
+    .clock {
+      font-family: var(--mono); font-size: 15px; background: var(--desk); color: #ffb347;
+      border: 3px solid var(--ink); border-radius: 10px; padding: 5px 12px; box-shadow: 4px 4px 0 var(--ink);
+      display: flex; gap: 12px; align-items: center;
+    }
+    .clock .rec { color: var(--rouge); font-weight: 700; }
+    .clock .rec::before { content: '●'; margin-right: 5px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: .15; } }
+    #tc { letter-spacing: .05em; text-shadow: 0 0 6px rgba(255, 179, 71, .5); }
+
+    /* ---------- Moniteurs ---------- */
+    .monitor {
+      background: var(--bezel); border: 3px solid var(--ink); border-radius: 18px; padding: 10px 10px 12px;
+      box-shadow: 7px 7px 0 var(--ink); position: relative;
+    }
+    .mon-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--label); padding: 0 4px 8px; letter-spacing: .06em; }
+    .tally { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .tally::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #4a3f35; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .4); transition: background .2s, box-shadow .2s; }
+    .tally.pgm::before, .monitor.onair .tally::before { background: var(--rouge); box-shadow: 0 0 8px var(--rouge), 0 0 18px var(--rouge); }
+    .monitor.onair .tally { color: #ff8a80; }
+    .tally.pvw::before { background: var(--vert); box-shadow: 0 0 8px var(--vert); }
+    .glass {
+      position: relative; overflow: hidden; border-radius: 10px; border: 2px solid #000;
+      background: #0b0907;
+    }
+    .glass::after { /* lignes d'écran + reflet */
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 5;
+      background:
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, .13) 0 1px, transparent 1px 3px),
+        linear-gradient(125deg, rgba(255, 255, 255, .10) 0 22%, transparent 22.5%);
+    }
+    .content { position: absolute; inset: 0; }
+
+    /* Allumage d'écran (cathodique) */
+    .boot .content { transform: scale(1, .006); filter: brightness(3); opacity: 0; }
+    .on .content { animation: crt-on .55s cubic-bezier(.2, .8, .3, 1) both; }
+    @keyframes crt-on {
+      0% { transform: scale(1, .006); filter: brightness(4); opacity: 1; }
+      45% { transform: scale(1, .006); filter: brightness(4); }
+      100% { transform: none; filter: none; opacity: 1; }
+    }
+
+    /* ---------- Écran principal (PGM) ---------- */
+    .hero { display: grid; grid-template-columns: 1fr 300px; gap: 28px; margin-top: 26px; align-items: stretch; }
+    @media (max-width: 880px) { .hero { grid-template-columns: 1fr; } }
+    .pgm .glass { aspect-ratio: 16 / 8; min-height: 290px; }
+    .pgm .content {
+      display: flex; flex-direction: column; justify-content: center; padding: 6% 7%;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(145, 71, 255, .45), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(255, 95, 162, .35), transparent 45%),
+        #f5ead9;
+    }
+    .title-card { opacity: 0; }
+    .live .title-card { animation: rise .6s cubic-bezier(.2, 1.4, .4, 1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+    h1 { margin: 0; }
+    .lead { margin: 16px 0 0; font-size: clamp(16px, 2vw, 21px); max-width: 520px; }
+    .lower-third {
+      position: absolute; left: 6%; bottom: 7%; z-index: 3; display: flex; align-items: stretch; opacity: 0;
+      font-weight: 700; font-size: 15px; border: 3px solid var(--ink); border-radius: 10px; overflow: hidden; box-shadow: 4px 4px 0 var(--ink);
+    }
+    .live .lower-third { animation: slide-in .5s .5s cubic-bezier(.2, 1.3, .4, 1) both; }
+    @keyframes slide-in { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+    .lower-third b { background: var(--violet); color: #fff; padding: 4px 10px; }
+    .lower-third span { background: #fff; padding: 4px 12px; }
+    .countdown {
+      position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: #111;
+      font-family: var(--mono); color: #fff;
+    }
+    .countdown .ring {
+      width: min(46%, 230px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+      border: 4px solid rgba(255, 255, 255, .85); position: relative;
+      background: conic-gradient(rgba(255, 255, 255, .18) var(--p, 0turn), transparent 0);
+    }
+    .countdown .ring::before, .countdown .ring::after { content: ''; position: absolute; background: rgba(255, 255, 255, .5); }
+    .countdown .ring::before { width: 2px; height: 140%; } .countdown .ring::after { height: 2px; width: 140%; }
+    .countdown span { font-size: clamp(60px, 9vw, 110px); font-weight: 700; position: relative; z-index: 1; }
+    .live .countdown { display: none; }
+
+    /* ---------- Panneau de contrôle à droite ---------- */
+    .side { display: flex; flex-direction: column; gap: 18px; }
+    .lamp {
+      background: var(--desk); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 6px 6px 0 var(--ink);
+      padding: 16px; text-align: center;
+    }
+    .lamp .sign {
+      display: block; font-weight: 700; font-size: 30px; letter-spacing: .14em; color: #5a1a17;
+      border: 3px solid #4a1714; border-radius: 10px; padding: 8px 0; background: #1c0d0b; transition: color .3s, text-shadow .3s, background .3s;
+    }
+    .live .lamp .sign { color: #ff3b30; background: #2a0c09; text-shadow: 0 0 10px #ff3b30, 0 0 26px #ff3b30; }
+    .lamp small { display: block; color: var(--label); font-family: var(--mono); font-size: 12px; margin-top: 8px; letter-spacing: .05em; }
+    .vu { background: var(--desk); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; flex: 1; }
+    .vu-label { font-family: var(--mono); font-size: 12px; color: var(--label); display: flex; justify-content: space-between; letter-spacing: .06em; }
+    .meters { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; height: calc(100% - 26px); min-height: 110px; }
+    .meter { position: relative; border-radius: 6px; background: #120e0b; overflow: hidden; border: 2px solid #000; }
+    .meter i {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 8%;
+      background: linear-gradient(to top, var(--vert) 0 60%, var(--jaune) 60% 82%, var(--rouge) 82%);
+      background-size: 100% var(--h, 120px); background-position: bottom;
+      -webkit-mask: repeating-linear-gradient(to top, #000 0 6px, transparent 6px 8px);
+              mask: repeating-linear-gradient(to top, #000 0 6px, transparent 6px 8px);
+      transition: height .09s linear;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { background: var(--card); border: 2px solid var(--ink); border-radius: 999px; padding: 3px 12px; font-weight: 600; font-size: 14px; }
+    .pill:nth-child(2) { background: var(--jaune); } .pill:nth-child(3) { background: #ffd0e5; } .pill:nth-child(4) { background: #c9f2da; }
+
+    /* ---------- Mosaïque des outils ---------- */
+    .section-title { display: flex; align-items: baseline; gap: 14px; margin: 50px 0 18px; }
+    .section-title h2 { margin: 0; font-size: 30px; }
+    .section-title code { font-family: var(--mono); font-size: 13px; background: var(--desk); color: var(--label); padding: 3px 8px; border-radius: 6px; }
+    .multiview { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
+    .source { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+    .source .monitor { transition: transform .15s, box-shadow .15s; }
+    a.source:hover .monitor, a.source:focus-visible .monitor { transform: translate(-3px, -3px); box-shadow: 10px 10px 0 var(--ink); }
+    a.source:focus-visible { outline: none; }
+    a.source:focus-visible .monitor { outline: 4px solid var(--violet); outline-offset: 4px; }
+    a.source:hover .tally::before, a.source:focus-visible .tally::before { background: var(--vert); box-shadow: 0 0 8px var(--vert), 0 0 16px var(--vert); }
+    a.source:hover .tally, a.source:focus-visible .tally { color: #8ff0b6; }
+    .source .glass { height: 190px; }
+    .info {
+      background: var(--card); border: 3px solid var(--ink); border-top: 0; border-radius: 0 0 16px 16px; margin: 0 12px;
+      padding: 16px 18px 18px; box-shadow: 6px 6px 0 var(--ink); flex: 1; display: flex; flex-direction: column;
+    }
+    .info h3 { margin: 0; font-size: 27px; display: flex; align-items: center; gap: 10px; }
+    .tag { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; border: 2px solid var(--ink); background: var(--jaune); }
+    .info p { margin: 6px 0 12px; }
+    .feats { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 15px; }
+    .feats li::before { content: '▸ '; color: var(--violet); font-weight: 700; }
+    .take {
+      margin-top: auto; align-self: flex-start; font-weight: 700; border: 3px solid var(--ink); border-radius: 12px; padding: 8px 16px;
+      background: var(--rouge); color: #fff; box-shadow: 3px 3px 0 var(--ink); font-family: var(--mono); font-size: 14px; letter-spacing: .04em;
+    }
+    .source.soon .take { background: #d8cbb6; color: var(--ink); }
+
+    /* Source TalkBox */
+    .s-talkbox { background: linear-gradient(160deg, #5b3cc4, #2b1a5e); }
+    .chatfeed { position: absolute; left: 16px; right: 40px; bottom: -174px; animation: feed 9s cubic-bezier(.6, 0, .4, 1) infinite; }
+    .bubble {
+      background: rgba(15, 12, 25, .85); color: #fff; border-left: 4px solid var(--c); border-radius: 12px 12px 12px 4px;
+      padding: 6px 12px; margin-bottom: 9px; font-size: 14px; font-weight: 600; width: max-content; max-width: 100%;
+    }
+    .bubble b { display: block; color: var(--c); font-size: 12px; }
+    @keyframes feed {
+      0%, 18% { transform: translateY(0); } 25%, 43% { transform: translateY(-58px); }
+      50%, 68% { transform: translateY(-116px); } 75%, 100% { transform: translateY(-174px); }
+    }
+    /* Source QueueBeat */
+    .s-queuebeat { background: linear-gradient(160deg, #0f3d2a, #1db954 140%); display: grid; place-items: center; }
+    .player { display: flex; gap: 14px; align-items: center; background: rgba(10, 10, 10, .75); color: #fff; border-radius: 16px; padding: 12px 18px 12px 12px; width: 84%; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+    .cover { width: 58px; height: 58px; border-radius: 10px; flex-shrink: 0; background: conic-gradient(from 30deg, var(--rose), var(--jaune), var(--bleu), var(--violet), var(--rose)); animation: hue 8s linear infinite; }
+    @keyframes hue { to { filter: hue-rotate(360deg); } }
+    .track { flex: 1; min-width: 0; }
+    .track b { display: block; font-size: 15px; }
+    .track small { display: block; opacity: .7; font-size: 12px; }
+    .bar { height: 5px; background: rgba(255, 255, 255, .2); border-radius: 5px; margin-top: 8px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: #1db954; animation: prog 9s linear infinite; }
+    @keyframes prog { from { width: 5%; } to { width: 100%; } }
+    .eq { display: flex; gap: 3px; align-items: flex-end; height: 28px; }
+    .eq i { width: 5px; background: #1db954; border-radius: 2px; animation: eq .9s ease-in-out infinite alternate; }
+    .eq i:nth-child(2) { animation-delay: -.3s; } .eq i:nth-child(3) { animation-delay: -.6s; } .eq i:nth-child(4) { animation-delay: -.15s; }
+    @keyframes eq { from { height: 20%; } to { height: 100%; } }
+    .request { position: absolute; top: 12px; right: 12px; background: var(--violet); color: #fff; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 9px; border: 2px solid #fff; animation: req 4.5s ease-in-out infinite; }
+    @keyframes req { 0%, 10% { opacity: 0; transform: translateY(-8px); } 20%, 75% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; } }
+    /* Source Strike a Pause : mini écran « Ça commence bientôt » */
+    .s-pause { background: #f5ead9; background-image: radial-gradient(rgba(62,52,40,.12) 1.5px, transparent 1.5px); background-size: 14px 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+    .s-pause .f { position: absolute; border: 3px solid #3e3428; border-radius: 8px; box-shadow: 3px 3px 0 #3e3428; animation: fl 3.5s ease-in-out infinite alternate; }
+    .s-pause .f1 { left: 8%; top: 14%; width: 34px; height: 34px; background: #f2b632; }
+    .s-pause .f2 { right: 9%; top: 18%; width: 60px; height: 20px; background: #3d6fd9; rotate: 12deg; animation-delay: -1s; }
+    .s-pause .f3 { right: 16%; bottom: 14%; width: 26px; height: 26px; background: #e8553d; animation-delay: -2s; }
+    @keyframes fl { to { translate: 0 -8px; } }
+    .e-titre { font: 400 24px/1 'Bagel Fat One', 'Fredoka', sans-serif; color: #f5ead9; -webkit-text-stroke: 4px #3e3428; paint-order: stroke fill; text-shadow: 3px 3px 0 #3e3428; position: relative; }
+    .e-chrono { font: 400 22px/1 'Bagel Fat One', 'Fredoka', sans-serif; background: #f2b632; border: 3px solid #3e3428; border-radius: 99px; padding: 4px 14px; box-shadow: 3px 3px 0 #3e3428; color: #3e3428; position: relative; font-variant-numeric: tabular-nums; }
+    .e-jauge { width: 46%; height: 9px; border: 3px solid #3e3428; border-radius: 9px; background: #fffaf0; overflow: hidden; position: relative; }
+    .e-jauge i { display: block; height: 100%; background: #e8553d; animation: jg 9s linear infinite; }
+    @keyframes jg { from { width: 0; } to { width: 100%; } }
+    /* Source Ovation : mini alerte */
+    .s-ovation { background: radial-gradient(circle at 80% 20%, #ffe9a8 0 7%, transparent 7.5%), linear-gradient(180deg, #3a7bd5 0%, #8ec5fc 58%, #3b8d3e 58.5%, #2e6b30 100%); display: grid; place-items: start center; padding-top: 16px; }
+    .s-ovation .cf { position: absolute; top: -12px; left: var(--x); width: 7px; height: 11px; border-radius: 2px; background: var(--c); animation: cf 2.4s linear infinite; animation-delay: var(--d); }
+    @keyframes cf { to { transform: translateY(190px) rotate(400deg); } }
+    .mini-alerte { position: relative; display: flex; align-items: center; gap: 10px; background: #fffaf1; color: #3e3428; border: 3px solid #3e3428; border-radius: 14px; box-shadow: 4px 4px 0 #3e3428; padding: 8px 16px 8px 10px; animation: ma 4s cubic-bezier(.2,1.5,.4,1) infinite; }
+    .ma-av { position: relative; width: 44px; height: 44px; border-radius: 50%; background: #9147ff; color: #fff; border: 3px solid #3e3428; display: grid; place-items: center; font: 700 22px 'Fredoka', sans-serif; flex-shrink: 0; }
+    .ma-av i { position: absolute; right: -6px; bottom: -6px; font-style: normal; font-size: 13px; width: 20px; height: 20px; border-radius: 50%; background: #ffd23f; border: 2px solid #3e3428; display: grid; place-items: center; }
+    .ma-txt small { display: inline-block; font: 700 10px 'Fredoka', sans-serif; background: #9147ff; color: #fff; padding: 1px 7px; border-radius: 6px; rotate: -2deg; }
+    .ma-txt b { display: block; font: 400 21px/1.05 'Bagel Fat One', 'Fredoka', sans-serif; }
+    .ma-txt em { font: 600 12px 'Fredoka', sans-serif; font-style: normal; }
+    .ma-txt u { text-decoration: none; background: #ffd23f; padding: 0 4px; border-radius: 4px; }
+    @keyframes ma { 0% { opacity: 0; transform: scale(.4) rotate(-8deg); } 12%, 80% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: translateY(-12px) scale(.9); } }
+    /* Source Pssst : bulles qui surgissent */
+    .s-pssst { background: linear-gradient(180deg, #2b1a4a, #5a2d82 60%, #8a3fa0); }
+    .mini-bulle { position: absolute; background: #fffaf1; color: #3e3428; border: 3px solid #3e3428; border-radius: 14px; box-shadow: 4px 4px 0 #3e3428; padding: 12px 14px 8px; font: 600 16px 'Fredoka', sans-serif; white-space: nowrap; opacity: 0; animation: mb 6s cubic-bezier(.2,1.6,.4,1) infinite; }
+    .mini-bulle small { position: absolute; top: -12px; left: 10px; background: #9147ff; color: #fff; border: 2px solid #3e3428; border-radius: 7px; padding: 0 6px; font: 400 11px 'Bagel Fat One', 'Fredoka', sans-serif; rotate: -4deg; }
+    .mb1 { left: 8%; top: 16%; } .mb2 { right: 8%; bottom: 14%; animation-delay: -3s; }
+    @keyframes mb { 0% { opacity: 0; transform: scale(.3) rotate(-12deg); } 8%, 42% { opacity: 1; transform: rotate(-2deg); } 50%, 100% { opacity: 0; transform: scale(.7) rotate(6deg); } }
+    /* Source « bientôt » : mire */
+    .s-mire { background: linear-gradient(90deg, #c0c0c0 0 14.28%, #c0c000 0 28.57%, #00c0c0 0 42.85%, #00c000 0 57.14%, #c000c0 0 71.42%, #c00000 0 85.71%, #0000c0 0); }
+    .s-mire::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: linear-gradient(90deg, #0000c0 0 14.28%, #111 0 28.57%, #c000c0 0 42.85%, #111 0 57.14%, #00c0c0 0 71.42%, #111 0 85.71%, #c0c0c0 0); }
+    .s-mire .nosig {
+      position: absolute; z-index: 2; left: 50%; top: 42%; transform: translate(-50%, -50%);
+      background: #111; color: #fff; font-family: var(--mono); font-weight: 700; padding: 6px 14px; border: 2px solid #fff; letter-spacing: .08em; white-space: nowrap;
+    }
+    .s-mire .nosig::after { content: '▮'; margin-left: 4px; animation: blink 1s steps(1) infinite; }
+
+    /* Étiquettes de plateforme */
+    .info .plateformes { display: flex; gap: 6px; margin: 8px 0 0; }
+    .pf { font: 700 12px/1 var(--mono); letter-spacing: .04em; padding: 5px 9px 4px; border-radius: 8px; border: 2px solid var(--ink); color: #fff; }
+    .pf-twitch { background: #9147ff; }
+    .pf-youtube { background: #ff0033; }
+    .note-yt { margin: 18px 2px 0; font-size: 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .note-yt .pf { flex-shrink: 0; }
+    /* ---------- FAQ ---------- */
+    .faq-regie .section-title { margin-top: 50px; }
+    .faq-liste { display: grid; gap: 12px; }
+    .faq-liste details { background: var(--card); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); overflow: hidden; }
+    .faq-liste details[open] { box-shadow: 5px 5px 0 var(--violet); }
+    .faq-liste summary { cursor: pointer; list-style: none; padding: 14px 18px; font-weight: 600; font-size: 19px; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+    .faq-liste summary::-webkit-details-marker { display: none; }
+    .faq-liste summary::after { content: '+'; font: 700 22px var(--mono); flex-shrink: 0; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: var(--desk); color: #f5ead9; transition: rotate .2s; }
+    .faq-liste details[open] summary::after { rotate: 45deg; background: var(--violet); }
+    .faq-liste summary:focus-visible { outline: 3px dashed var(--violet); outline-offset: -6px; }
+    .faq-liste p { margin: 0; padding: 0 18px 16px; font-size: 16px; line-height: 1.5; }
+
+    /* ---------- Bandeau « Ils utilisent La Régie » ---------- */
+    .fans { margin-top: 50px; }
+    .fans-tete { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .fans-tete h2 { margin: 0; font-size: 30px; }
+    .fans-tete h2 small { display: block; font-size: 16px; font-weight: 500; opacity: .75; margin-top: 4px; }
+    .rejoindre { font: 700 15px var(--mono); letter-spacing: .03em; border: 3px solid var(--ink); border-radius: 12px; padding: 10px 16px;
+      background: var(--jaune); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); cursor: pointer; transition: transform .1s, box-shadow .1s; }
+    .rejoindre:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .rejoindre:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+    .crawl {
+      position: relative; display: flex; align-items: stretch; overflow: hidden;
+      background: var(--desk); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 7px 7px 0 var(--ink);
+    }
+    .crawl-tag {
+      position: relative; z-index: 2; flex-shrink: 0; display: grid; place-items: center; padding: 0 18px;
+      background: var(--rouge); color: #fff; font: 700 13px/1.3 var(--mono); letter-spacing: .08em; text-align: center;
+      border-right: 3px solid var(--ink); box-shadow: 10px 0 18px var(--desk);
+    }
+    .crawl-tag::before { content: '●'; display: block; font-size: 16px; animation: blink 1s steps(1) infinite; }
+    .crawl-vue { flex: 1; overflow: hidden; padding: 18px 0 14px;
+      -webkit-mask: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+              mask: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+    .crawl-piste { display: flex; width: max-content; animation: defile var(--duree, 30s) linear infinite; }
+    .crawl:hover .crawl-piste, .crawl:focus-within .crawl-piste { animation-play-state: paused; }
+    @keyframes defile { to { transform: translateX(-50%); } }
+    .fan { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 132px; text-decoration: none; color: #f5ead9; flex-shrink: 0; }
+    .fan-photo {
+      width: 84px; height: 84px; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+      border: 4px solid #f5ead9; box-shadow: 4px 4px 0 var(--c, var(--violet)); background: var(--c, var(--violet));
+      font: 700 36px var(--police-titre, 'Fredoka'), sans-serif; color: #fff; transition: transform .2s cubic-bezier(.2, 1.6, .4, 1);
+    }
+    .fan-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    a.fan:hover .fan-photo, a.fan:focus-visible .fan-photo { transform: scale(1.1) rotate(-4deg); }
+    a.fan:focus-visible { outline: none; }
+    a.fan:focus-visible .fan-photo { outline: 3px dashed var(--jaune); outline-offset: 4px; }
+    .fan-nom { font-weight: 600; font-size: 15px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fan-outils { display: flex; gap: 4px; }
+    .fan-outils i { width: 9px; height: 9px; border-radius: 50%; }
+    .o-talkbox { background: #b48cff; } .o-queuebeat { background: #1db954; } .o-strike-a-pause { background: var(--jaune); } .o-ovation { background: #ff5fa2; } .o-pssst { background: #3da5ff; }
+    .fan.vide { opacity: .45; }
+    .fan.vide .fan-photo { background: transparent; border-style: dashed; color: #f5ead9; box-shadow: none; }
+    .fans-legende { margin: 12px 4px 0; font-size: 14px; opacity: .75; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .fans-legende i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+    @media (prefers-reduced-motion: reduce) { .crawl-vue { overflow-x: auto; } .crawl-piste { animation: none; } }
+
+    /* Fenêtre « Ajoute ta chaîne » */
+    dialog.form-fan { margin: auto; border: 4px solid var(--ink); border-radius: 22px; padding: 0; width: min(460px, 92vw); background: var(--card); color: var(--ink); box-shadow: 10px 10px 0 var(--violet); }
+    dialog.form-fan::backdrop { background: rgba(27, 21, 16, .65); }
+    .form-fan form { padding: 24px; display: grid; gap: 14px; }
+    .form-fan h3 { margin: 0; font-size: 26px; }
+    .form-fan p { margin: 0; }
+    .form-fan .chan { display: flex; align-items: center; border: 2px solid var(--ink); border-radius: 10px; background: #fff; overflow: hidden; }
+    .form-fan .chan span { padding-left: 12px; opacity: .55; }
+    .form-fan .chan input { border: 0; padding: 10px 12px 10px 2px; font: inherit; flex: 1; min-width: 0; background: transparent; color: var(--ink); }
+    .form-fan .chan input:focus { outline: none; }
+    .form-fan .chan:focus-within { outline: 3px solid var(--violet); outline-offset: 1px; }
+    .form-fan fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
+    .form-fan legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+    .form-fan label.c { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+    .form-fan input[type=checkbox] { width: 19px; height: 19px; accent-color: var(--violet); margin: 0; flex-shrink: 0; }
+    .form-fan .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .form-fan .actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+    .form-fan .btn-f { font: 700 15px var(--mono); border: 3px solid var(--ink); border-radius: 12px; padding: 9px 16px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); background: #fff; color: var(--ink); }
+    .form-fan .btn-f.ok { background: var(--rouge); color: #fff; }
+    .form-fan .btn-f:disabled { opacity: .6; cursor: wait; }
+    .form-fan .retour { font-weight: 600; border-radius: 10px; padding: 10px 12px; display: none; }
+    .form-fan .retour.bien { display: block; background: #c9f2da; border: 2px solid #3f9b6c; }
+    .form-fan .retour.mal { display: block; background: #ffe3e3; border: 2px solid #e5484d; }
+
+    /* ---------- Console (étapes) ---------- */
+    .desk {
+      margin-top: 50px; background: linear-gradient(180deg, var(--desk2), var(--desk)); border: 3px solid var(--ink); border-radius: 22px;
+      box-shadow: 8px 8px 0 var(--ink); padding: 22px; color: #f5ead9;
+      display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+    }
+    @media (max-width: 880px) { .desk { grid-template-columns: 1fr; } .faders { justify-self: center; } }
+    .desk h2 { margin: 0 0 14px; font-size: 26px; }
+    .desk h2 small { font-family: var(--mono); font-size: 12px; color: var(--label); font-weight: 400; margin-left: 10px; letter-spacing: .06em; }
+    .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 640px) { .keys { grid-template-columns: 1fr; } }
+    .key {
+      background: #1c1611; border: 2px solid #000; border-radius: 14px; padding: 14px 14px 16px;
+      box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .45), 0 2px 0 rgba(255, 255, 255, .06);
+    }
+    .key .btn {
+      display: inline-grid; place-items: center; width: 44px; height: 34px; border-radius: 8px; margin-bottom: 10px;
+      font-family: var(--mono); font-weight: 700; color: #1c1611; border: 2px solid #000;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .3), 0 0 14px var(--glow);
+      background: var(--glow);
+    }
+    .key b { display: block; font-size: 18px; }
+    .key span { color: #d9ccb8; font-size: 15px; }
+    .faders { display: flex; gap: 16px; padding: 10px 16px 6px; background: #1c1611; border: 2px solid #000; border-radius: 14px; }
+    .fader { display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; color: var(--label); }
+    .slot { position: relative; width: 10px; height: 130px; background: #000; border-radius: 5px; }
+    .slot::before { content: ''; position: absolute; left: -9px; right: -9px; top: 6px; bottom: 6px; background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .25) 0 1px, transparent 1px 12px); z-index: 0; }
+    .knob {
+      position: absolute; left: 50%; width: 34px; height: 18px; translate: -50% 50%; bottom: var(--v, 50%); z-index: 1;
+      background: linear-gradient(#e9e0d2, #b8ab97); border: 2px solid #000; border-radius: 4px;
+      box-shadow: 0 3px 4px rgba(0, 0, 0, .5); transition: bottom 1.4s cubic-bezier(.5, 0, .3, 1);
+    }
+    .knob::after { content: ''; position: absolute; left: 3px; right: 3px; top: 50%; height: 2px; margin-top: -1px; background: var(--fc, #000); }
+
+
+    footer { text-align: center; padding: 46px 20px 50px; opacity: .75; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .boot .content, .title-card, .lower-third { transform: none !important; filter: none !important; opacity: 1 !important; }
+      .countdown { display: none; }
+    }
+
+    /* ---------- Avec le menu du site ---------- */
+    .entete { font: 1.3rem/1.4 var(--police-texte); }
+    html.arrivee::before { background: #1b1510; }     /* écran déjà « allumé » en noir à l'arrivée */
+    .topbar { justify-content: flex-end; padding-top: 6px; }
+    .pgm h1 { line-height: 0; }
+    .logo-regie { display: block; width: min(100%, 560px); height: auto; overflow: visible; }
+    .logo-regie .curseur { transition: translate .45s cubic-bezier(.3, 1.6, .5, 1); }
+    .pgm:hover .logo-regie .c1 { translate: 0 -34px; }
+    .pgm:hover .logo-regie .c2 { translate: 0 40px; }
+    .pgm:hover .logo-regie .c3 { translate: 0 -20px; }
+    .live .logo-regie .curseur { animation: curseurs 6s ease-in-out 1.2s infinite; }
+    .live .logo-regie .c2 { animation-delay: 1.5s; } .live .logo-regie .c3 { animation-delay: 1.8s; }
+    .pgm:hover .logo-regie .curseur { animation: none; }
+    @keyframes curseurs { 0%, 70%, 100% { translate: 0 0; } 78% { translate: 0 -18px; } 88% { translate: 0 10px; } }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    footer { font: 1.1rem var(--police-texte); }
+    .hero > *, .pgm .glass, .title-card { min-width: 0; }
+    .pgm .glass { aspect-ratio: auto; min-height: 0; }
+    .pgm .content { position: relative; inset: auto; padding: 5% 6% 6%; }
+    .lower-third { position: relative; left: auto; bottom: auto; align-self: flex-start; margin-top: 20px; }
+    .logo-regie { width: min(100%, 520px); }
+    @media (max-width: 560px) { .lower-third span { display: none; } .lead { font-size: 15px; } }
+  </style>
+</head>
+<body class="boot">
+<header class="entete">
+  <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+  <nav id="menu" aria-label="Pages du site">
+    <div class="eclats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <ul class="menu">
+      <li style="--i:0"><a class="menu-lien" href="../index.html">Accueil</a></li>
+      <li class="groupe" style="--i:1">
+        <button type="button" class="menu-lien groupe-titre" aria-expanded="false" aria-controls="sous-moi">Moi</button>
+        <ul class="sous-menu" id="sous-moi">
+          <li><a class="rouge" href="../moi.html"><b>Qui je suis</b><small>Mes compétences et mon point faible</small></a></li>
+          <li><a class="bleu" href="../entourage.html"><b>Mon entourage</b><small>Ceux qui m'aident</small></a></li>
+          <li><a class="jaune" href="../jeux.html"><b>Salle de jeux</b><small>Mes jeux et un Snake</small></a></li>
+          <li><a class="vert" href="../moi.html#partenaires"><b>Mes partenaires</b><small>Mon code Instant Gaming</small></a></li>
+        </ul>
+      </li>
+      <li class="groupe" style="--i:2">
+        <button type="button" class="menu-lien groupe-titre" aria-expanded="false" aria-controls="sous-creations">Créations</button>
+        <ul class="sous-menu" id="sous-creations">
+          <li><a class="vert" href="../projets.html"><b>Projets</b><small>NSI Hub et la suite</small></a></li>
+          <li><a class="rouge" href="../roblox.html"><b>Jeux Roblox</b><small>CUT THE WORLD en création</small></a></li>
+          <li><a class="jaune" href="../studio.html"><b>rflh Studio</b><small>Mon studio de jeux Roblox</small></a></li>
+          <li><a class="bleu" href="../musee.html"><b>Musée des idées</b><small>Mes idées et mes anciens projets</small></a></li>
+        </ul>
+      </li>
+      <li class="groupe" style="--i:3">
+        <button type="button" class="menu-lien groupe-titre" aria-expanded="false" aria-controls="sous-communaute">Communauté</button>
+        <ul class="sous-menu" id="sous-communaute">
+          <li><a class="bleu" href="../discord.html"><b>Serveur Discord</b><small>Rejoins rflh.fr</small></a></li>
+          <li><a class="rouge" href="../discord/confession.html"><b>Le confessionnal</b><small>Confie-toi, anonymement</small></a></li>
+          <li><a class="jaune" href="../livre/index.html"><b>Livre d'or</b><small>Laisse ta page</small></a></li>
+          <li><a class="bleu" href="../extension/index.html"><b>L'extension</b><small>Les notifs du site</small></a></li>
+          <li><a class="vert" href="../membres/index.html"><b>Les membres</b><small>Les profils de la commu</small></a></li>
+          <li><a class="vert" href="https://www.twitch.tv/rflhz" target="_blank" rel="noopener"><b>Twitch</b><small>Mes lives</small></a></li>
+          <li><a class="jaune" href="https://x.com/rflhnz" target="_blank" rel="noopener"><b>X</b><small>@rflhnz</small></a></li>
+        </ul>
+      </li>
+      <li class="groupe" style="--i:4">
+        <button type="button" class="menu-lien groupe-titre" aria-expanded="false" aria-controls="sous-autre">Autre</button>
+        <ul class="sous-menu" id="sous-autre">
+          <li><a class="jaune" href="../raclette.html"><b>Compteur à raclette</b><small>Mon score de décembre</small></a></li>
+          <li><a class="rouge" href="../calendrier.html"><b>Calendrier de l'Avent</b><small>Une case par jour</small></a></li>
+          <li><a class="bleu" href="../colis.html"><b>Où est mon tél ?</b><small>Le chrono du colis perdu</small></a></li>
+        </ul>
+      </li>
+      <li style="--i:5"><a class="menu-lien menu-pro" href="../creation/index.html">Ton site</a></li>
+      <li style="--i:6"><a class="menu-lien" href="/regie/" aria-current="page">La Régie</a></li>
+      <li style="--i:7"><a class="menu-lien" href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="clock" aria-hidden="true"><span class="rec">REC</span><span id="tc">00:00:00:00</span></div>
+    </div>
+
+    <section class="hero">
+      <div class="monitor pgm" id="pgm">
+        <div class="mon-head"><span class="tally">PGM · PROGRAMME</span><span>rflh.fr/regie</span></div>
+        <div class="glass">
+          <div class="content">
+            <div class="title-card">
+              <h1><span class="visually-hidden">La Régie</span><svg class="logo-regie" viewBox="0 0 804 300" aria-hidden="true"><rect x="52.0" y="56.0" width="200" height="200" rx="48.0" fill="#9147ff"/><rect x="45.0" y="49.0" width="190.0" height="190.0" rx="48.0" fill="#f5ead9" stroke="#3e3428" stroke-width="10.0"/><line x1="100.0" y1="84.0" x2="100.0" y2="204.0" stroke="#3e3428" stroke-width="10.0" stroke-linecap="round"/><line x1="140.0" y1="84.0" x2="140.0" y2="204.0" stroke="#3e3428" stroke-width="10.0" stroke-linecap="round"/><line x1="180.0" y1="84.0" x2="180.0" y2="204.0" stroke="#3e3428" stroke-width="10.0" stroke-linecap="round"/><g class="curseur c1"><rect x="83.0" y="157.0" width="34.0" height="22.0" rx="5.0" fill="#9147ff" stroke="#3e3428" stroke-width="6.0"/><line x1="89.0" y1="168.0" x2="111.0" y2="168.0" stroke="#3e3428" stroke-width="3.5999999999999996"/></g><g class="curseur c2"><rect x="123.0" y="97.0" width="34.0" height="22.0" rx="5.0" fill="#ff5fa2" stroke="#3e3428" stroke-width="6.0"/><line x1="129.0" y1="108.0" x2="151.0" y2="108.0" stroke="#3e3428" stroke-width="3.5999999999999996"/></g><g class="curseur c3"><rect x="163.0" y="137.0" width="34.0" height="22.0" rx="5.0" fill="#ffd23f" stroke="#3e3428" stroke-width="6.0"/><line x1="169.0" y1="148.0" x2="191.0" y2="148.0" stroke="#3e3428" stroke-width="3.5999999999999996"/></g><path d="M302.048 177.152Q296.288 177.152 293.856 175.42399999999998Q291.424 173.696 290.912 170.94400000000002Q290.4 168.192 290.4 165.376V99.2Q290.4 96.384 290.912 93.696Q291.424 91.008 293.856 89.28Q296.288 87.55199999999999 302.176 87.55199999999999Q308.064 87.55199999999999 310.432 89.28Q312.8 91.008 313.312 93.696Q313.824 96.384 313.824 99.328V157.184H345.056Q347.488 157.184 349.728 157.56799999999998Q351.968 157.952 353.44000000000005 160.064Q354.91200000000003 162.176 354.91200000000003 167.168Q354.91200000000003 172.032 353.37600000000003 174.144Q351.84000000000003 176.256 349.6 176.704Q347.36 177.152 344.928 177.152ZM412.64 176.896Q406.88 176.896 404.128 174.976Q401.376 173.056 401.504 170.624H403.296Q402.656 171.52 400.8 172.99200000000002Q398.944 174.464 395.872 175.68Q392.8 176.896 388.32 176.896Q382.56 176.896 377.248 174.272Q371.936 171.648 367.77599999999995 167.04Q363.616 162.432 361.18399999999997 156.608Q358.752 150.784 358.752 144.38400000000001Q358.752 138.112 361.18399999999997 132.352Q363.616 126.592 367.84000000000003 122.048Q372.064 117.50399999999999 377.312 114.88Q382.56 112.256 388.32 112.256Q392.672 112.256 395.68 113.536Q398.688 114.816 400.544 116.352Q402.4 117.888 403.03999999999996 118.912H401.632Q401.504 115.71199999999999 404.256 113.91999999999999Q407.008 112.128 412.768 112.128Q418.528 112.128 420.896 113.856Q423.264 115.584 423.776 118.272Q424.288 120.96000000000001 424.288 123.776V165.376Q424.288 168.192 423.776 170.88Q423.264 173.568 420.896 175.232Q418.528 176.896 412.64 176.896ZM391.52 153.728Q393.952 153.728 395.93600000000004 152.448Q397.92 151.168 399.13599999999997 149.05599999999998Q400.352 146.944 400.352 144.512Q400.352 141.952 399.13599999999997 139.904Q397.92 137.856 395.872 136.576Q393.824 135.296 391.264 135.296Q388.704 135.296 386.592 136.576Q384.48 137.856 383.20000000000005 139.968Q381.92 142.07999999999998 381.92 144.64Q381.92 147.072 383.264 149.12Q384.608 151.168 386.784 152.448Q388.96 153.728 391.52 153.728Z" fill="#3e3428"/><path d="M474.33599999999996 177.024Q468.57599999999996 177.024 466.144 175.296Q463.712 173.568 463.2 170.816Q462.688 168.064 462.688 165.248V99.2Q462.688 96.384 463.2 93.696Q463.712 91.008 466.144 89.28Q468.57599999999996 87.55199999999999 474.46399999999994 87.55199999999999H500.19199999999995Q505.056 87.55199999999999 510.688 89.536Q516.3199999999999 91.52 521.3119999999999 95.616Q526.304 99.712 529.5039999999999 105.856Q532.704 112.0 532.704 120.44800000000001Q532.704 126.336 530.9759999999999 131.456Q529.2479999999999 136.576 525.856 140.736Q522.4639999999999 144.89600000000002 517.664 148.032Q512.8639999999999 151.168 506.71999999999997 152.96H486.11199999999997V165.376Q486.11199999999997 168.192 485.59999999999997 170.88Q485.08799999999997 173.568 482.65599999999995 175.296Q480.224 177.024 474.33599999999996 177.024ZM527.968 173.952Q522.208 178.304 518.88 177.47199999999998Q515.552 176.64 511.712 171.52L488.15999999999997 139.51999999999998L514.784 136.192L530.656 157.56799999999998Q533.216 161.28 533.9200000000001 163.84Q534.624 166.4 533.216 168.704Q531.808 171.008 527.968 173.952ZM486.11199999999997 129.664H500.19199999999995Q501.344 129.664 502.94399999999996 129.216Q504.544 128.768 505.952 127.68Q507.35999999999996 126.592 508.31999999999994 124.8Q509.28 123.008 509.28 120.32Q509.28 117.632 508.0 115.52000000000001Q506.71999999999997 113.408 504.60799999999995 112.19200000000001Q502.496 110.976 499.936 110.976H486.11199999999997ZM572.384 178.56Q562.784 178.56 556.1279999999999 175.424Q549.472 172.288 545.376 167.232Q541.28 162.176 539.3599999999999 156.288Q537.4399999999999 150.4 537.4399999999999 144.89600000000002Q537.4399999999999 134.784 541.92 127.104Q546.4 119.424 554.336 115.072Q562.2719999999999 110.72 572.512 110.72Q580.448 110.72 586.0799999999999 113.28Q591.712 115.84 595.232 119.80799999999999Q598.752 123.776 600.4159999999999 128.256Q602.0799999999999 132.736 602.0799999999999 136.576Q602.0799999999999 143.872 598.496 147.712Q594.912 151.552 589.28 151.552H562.016Q562.528 153.6 564.1279999999999 155.072Q565.728 156.544 568.16 157.376Q570.592 158.208 573.408 158.208Q576.2239999999999 158.208 578.4 157.88799999999998Q580.576 157.56799999999998 582.1759999999999 157.05599999999998Q583.776 156.544 585.1199999999999 156.032Q586.4639999999999 155.52 587.5519999999999 155.2Q588.64 154.88 589.664 154.88Q591.968 154.88 593.8879999999999 156.416Q595.808 157.952 597.3439999999999 161.024Q598.24 162.688 598.624 164.16Q599.008 165.632 599.008 166.912Q599.008 170.752 595.8720000000001 173.312Q592.736 175.872 586.848 177.216Q580.96 178.56 572.384 178.56ZM562.016 139.51999999999998H576.352Q578.144 139.51999999999998 578.976 138.752Q579.808 137.984 579.808 136.448Q579.808 134.784 578.848 133.632Q577.888 132.48 576.2239999999999 131.904Q574.56 131.328 572.256 131.328Q569.184 131.328 566.88 132.54399999999998Q564.576 133.76 563.36 135.61599999999999Q562.144 137.472 562.016 139.51999999999998ZM563.8079999999999 109.44Q561.5039999999999 109.44 559.8399999999999 107.52Q558.1759999999999 105.6 556.896 101.632Q555.232 96.256 556.256 93.632Q557.28 91.008 561.8879999999999 89.6L585.4399999999999 82.688Q587.7439999999999 82.688 589.4079999999999 84.608Q591.0719999999999 86.52799999999999 592.2239999999999 90.496Q594.016 95.616 592.864 98.304Q591.712 100.992 587.3599999999999 102.39999999999999ZM637.92 204.16Q633.44 204.16 628.768 202.94400000000002Q624.096 201.728 620.1279999999999 199.68Q616.16 197.632 613.7280000000001 195.264Q611.296 192.89600000000002 611.296 190.592Q611.296 188.032 612.2560000000001 185.856Q613.216 183.68 615.136 181.632Q617.184 179.456 618.72 178.176Q620.256 176.896 622.432 176.896Q624.352 176.896 625.8240000000001 177.79199999999997Q627.296 178.688 628.8320000000001 179.776Q630.368 180.864 632.608 181.76Q634.848 182.656 638.304 182.656Q640.224 182.656 641.888 181.824Q643.552 180.992 644.768 179.51999999999998Q645.984 178.048 646.752 176.06400000000002Q647.52 174.08 647.52 171.776V119.03999999999999Q648.032 115.19999999999999 650.72 113.536Q653.408 111.872 658.912 111.872Q664.544 111.872 666.848 113.536Q669.152 115.19999999999999 669.6 117.824Q670.048 120.44800000000001 670.048 123.264V172.544Q670.048 180.096 667.168 185.984Q664.288 191.872 659.552 195.904Q654.816 199.936 649.184 202.048Q643.552 204.16 637.92 204.16ZM634.72 175.232Q629.088 175.232 623.904 172.672Q618.72 170.112 614.624 165.632Q610.528 161.152 608.1600000000001 155.456Q605.792 149.76 605.792 143.488Q605.792 137.472 608.1600000000001 131.84Q610.528 126.208 614.688 121.792Q618.848 117.376 624.0319999999999 114.75200000000001Q629.216 112.128 634.72 112.128Q640.352 112.128 644.0 114.43199999999999Q647.648 116.73599999999999 649.76 120.96Q651.872 125.184 652.768 131.00799999999998Q653.664 136.832 653.664 143.872Q653.664 153.6 652.064 160.64Q650.4639999999999 167.68 646.3679999999999 171.45600000000002Q642.272 175.232 634.72 175.232ZM637.792 152.704Q640.224 152.704 642.2080000000001 151.424Q644.192 150.144 645.408 148.096Q646.624 146.048 646.624 143.744Q646.624 141.184 645.408 139.136Q644.192 137.088 642.144 135.872Q640.096 134.656 637.5360000000001 134.656Q635.104 134.656 633.056 135.936Q631.008 137.216 629.792 139.264Q628.576 141.312 628.576 143.744Q628.576 146.048 629.856 148.096Q631.136 150.144 633.248 151.424Q635.36 152.704 637.792 152.704ZM689.8879999999999 177.152Q684.1279999999999 177.152 681.6959999999999 175.42399999999998Q679.2639999999999 173.696 678.8159999999999 171.00799999999998Q678.3679999999999 168.32 678.3679999999999 165.504V123.776Q678.3679999999999 120.96000000000001 678.8799999999999 118.336Q679.3919999999999 115.71199999999999 681.824 113.984Q684.256 112.256 690.016 112.256Q695.776 112.256 698.144 113.984Q700.512 115.71199999999999 701.0239999999999 118.39999999999999Q701.536 121.088 701.536 124.032V165.632Q701.536 168.448 701.0239999999999 171.13600000000002Q700.512 173.824 698.144 175.488Q695.776 177.152 689.8879999999999 177.152ZM689.8879999999999 105.984Q684.1279999999999 105.984 681.6959999999999 104.256Q679.2639999999999 102.52799999999999 678.8159999999999 99.84Q678.3679999999999 97.152 678.3679999999999 94.336Q678.3679999999999 91.392 678.8799999999999 88.768Q679.3919999999999 86.14399999999999 681.824 84.47999999999999Q684.256 82.816 690.016 82.816Q695.776 82.816 698.144 84.544Q700.512 86.27199999999999 701.0239999999999 88.96Q701.536 91.648 701.536 94.464Q701.536 97.28 701.0239999999999 99.96799999999999Q700.512 102.65599999999999 698.144 104.32Q695.776 105.984 689.8879999999999 105.984ZM742.88 178.56Q733.28 178.56 726.624 175.424Q719.968 172.288 715.872 167.232Q711.776 162.176 709.856 156.288Q707.9359999999999 150.4 707.9359999999999 144.89600000000002Q707.9359999999999 134.784 712.4159999999999 127.104Q716.896 119.424 724.8319999999999 115.072Q732.7679999999999 110.72 743.0079999999999 110.72Q750.944 110.72 756.576 113.28Q762.208 115.84 765.728 119.80799999999999Q769.2479999999999 123.776 770.912 128.256Q772.576 132.736 772.576 136.576Q772.576 143.872 768.992 147.712Q765.408 151.552 759.776 151.552H732.512Q733.024 153.6 734.624 155.072Q736.2239999999999 156.544 738.656 157.376Q741.088 158.208 743.904 158.208Q746.7199999999999 158.208 748.896 157.88799999999998Q751.072 157.56799999999998 752.672 157.05599999999998Q754.2719999999999 156.544 755.616 156.032Q756.9599999999999 155.52 758.048 155.2Q759.136 154.88 760.16 154.88Q762.4639999999999 154.88 764.384 156.416Q766.304 157.952 767.8399999999999 161.024Q768.736 162.688 769.1199999999999 164.16Q769.5039999999999 165.632 769.5039999999999 166.912Q769.5039999999999 170.752 766.3679999999999 173.312Q763.232 175.872 757.3439999999999 177.216Q751.4559999999999 178.56 742.88 178.56ZM732.512 139.51999999999998H746.848Q748.64 139.51999999999998 749.472 138.752Q750.304 137.984 750.304 136.448Q750.304 134.784 749.344 133.632Q748.384 132.48 746.72 131.904Q745.0559999999999 131.328 742.752 131.328Q739.68 131.328 737.376 132.54399999999998Q735.072 133.76 733.856 135.61599999999999Q732.64 137.472 732.512 139.51999999999998Z" fill="#9147ff"/><path d="M294.65856 230.06464Q292.04736 230.06464 290.54592 228.46528Q289.04448 226.86592 289.04448 223.84127999999998V220.44672Q289.04448 217.50912 290.54592 215.86624Q292.04736 214.22335999999999 294.65856 214.22335999999999Q297.26976 214.22335999999999 298.7712 215.86624Q300.27264 217.50912 300.27264 220.44672V223.84127999999998Q300.27264 226.86592 298.7712 228.46528Q297.26976 230.06464 294.65856 230.06464ZM294.65856 227.45344Q296.22528 227.45344 296.81280000000004 226.49599999999998Q297.40032 225.53856 297.40032 224.01536V220.27264Q297.40032 219.3152 297.11744 218.53184Q296.83456 217.74848 296.23616000000004 217.29152Q295.63776 216.83455999999998 294.65856 216.83455999999998Q293.67936 216.83455999999998 293.07007999999996 217.29152Q292.4608 217.74848 292.1888 218.53184Q291.9168 219.3152 291.9168 220.27264V224.01536Q291.9168 225.53856 292.50432 226.49599999999998Q293.09184 227.45344 294.65856 227.45344ZM310.58688 230.06464Q307.88864 230.06464 306.496 228.57407999999998Q305.10336 227.08352 305.10336 224.49408V214.528H307.97568V224.49408Q307.97568 225.82144 308.61760000000004 226.59392Q309.25952 227.3664 310.58688 227.3664Q311.936 227.3664 312.56704 226.59392Q313.19808 225.82144 313.19808 224.49408V214.528H316.0704V224.49408Q316.0704 227.08352 314.68863999999996 228.57407999999998Q313.30688 230.06464 310.58688 230.06464ZM325.07904 229.76V217.26976H321.03168000000005V214.528H331.99872000000005V217.26976H327.95136V229.76ZM337.35168 229.76V227.01824H341.00736V217.26976H337.35168V214.528H347.53536V217.26976H343.87968V227.01824H347.53536V229.76ZM353.4976 229.76V214.528H356.36992V227.01824H363.2896V229.76ZM374.51776000000007 230.06464Q372.51584 230.06464 371.15584 229.33568Q369.79584000000006 228.60672 369.1104 227.34464Q368.42496000000006 226.08256 368.42496000000006 224.49408V223.84127999999998H371.29728000000006V224.36352Q371.29728000000006 225.7344 372.10240000000005 226.5504Q372.90752000000003 227.3664 374.56128000000007 227.3664Q375.86688000000004 227.3664 376.49792 226.80064Q377.12896000000006 226.23488 377.12896000000006 225.45152Q377.12896000000006 224.95103999999998 376.8896000000001 224.52671999999998Q376.65024000000005 224.1024 376.01920000000007 223.78688Q375.38816 223.47136 374.21312000000006 223.27552Q372.68992000000003 223.0144 371.504 222.51391999999998Q370.31808000000007 222.01344 369.63264000000004 221.1104Q368.94720000000007 220.20736 368.94720000000007 218.70592V218.57536Q368.94720000000007 217.33504 369.6 216.34496Q370.25280000000004 215.35487999999998 371.43872000000005 214.78911999999997Q372.62464000000006 214.22335999999999 374.21312000000006 214.22335999999999Q376.01920000000007 214.22335999999999 377.25952000000007 214.87615999999997Q378.49984000000006 215.52895999999998 379.1417600000001 216.60608Q379.78368000000006 217.6832 379.78368000000006 218.92352V219.70687999999998H376.91136000000006V219.18464Q376.91136000000006 218.27071999999998 376.20416000000006 217.59616Q375.49696000000006 216.92159999999998 374.21312000000006 216.92159999999998Q373.14688000000007 216.92159999999998 372.50496000000004 217.36768Q371.86304 217.81376 371.86304 218.57536Q371.86304 219.35872 372.54848000000004 219.83744000000002Q373.23392 220.31616 375.12704 220.66431999999998Q377.52064 221.07775999999998 378.78272000000004 222.11136Q380.04480000000007 223.14496 380.04480000000007 225.14687999999998V225.408Q380.04480000000007 227.51872 378.5651200000001 228.79167999999999Q377.08544000000006 230.06464 374.51776000000007 230.06464ZM401.06496 229.76V214.528H407.0272Q408.59392 214.528 409.62752 215.16992Q410.66112 215.81184 411.17248 216.82368Q411.68384000000003 217.83552 411.68384000000003 218.94528V219.46751999999998Q411.68384000000003 220.59904 411.17248 221.64352Q410.66112 222.688 409.62752 223.35168Q408.59392 224.01536 407.0272 224.01536H403.93728V229.76ZM403.93728 221.2736H406.74432Q407.70176000000004 221.2736 408.25664000000006 220.75135999999998Q408.81152000000003 220.22912 408.81152000000003 219.40223999999998V219.14112Q408.81152000000003 218.31423999999998 408.25664000000006 217.79199999999997Q407.70176000000004 217.26976 406.74432 217.26976H403.93728ZM422.08512 230.06464Q419.47392 230.06464 417.97248 228.46528Q416.47104 226.86592 416.47104 223.84127999999998V220.44672Q416.47104 217.50912 417.97248 215.86624Q419.47392 214.22335999999999 422.08512 214.22335999999999Q424.69632 214.22335999999999 426.19776 215.86624Q427.6992 217.50912 427.6992 220.44672V223.84127999999998Q427.6992 226.86592 426.19776 228.46528Q424.69632 230.06464 422.08512 230.06464ZM422.08512 227.45344Q423.65184 227.45344 424.23936000000003 226.49599999999998Q424.82688 225.53856 424.82688 224.01536V220.27264Q424.82688 219.3152 424.544 218.53184Q424.26112 217.74848 423.66272000000004 217.29152Q423.06432 216.83455999999998 422.08512 216.83455999999998Q421.10591999999997 216.83455999999998 420.49663999999996 217.29152Q419.88736 217.74848 419.61536 218.53184Q419.34336 219.3152 419.34336 220.27264V224.01536Q419.34336 225.53856 419.93088 226.49599999999998Q420.5184 227.45344 422.08512 227.45344ZM438.01344 230.06464Q435.3152 230.06464 433.92256 228.57407999999998Q432.52992 227.08352 432.52992 224.49408V214.528H435.40224V224.49408Q435.40224 225.82144 436.04416000000003 226.59392Q436.68608 227.3664 438.01344 227.3664Q439.36256 227.3664 439.9936 226.59392Q440.62464 225.82144 440.62464 224.49408V214.528H443.49696V224.49408Q443.49696 227.08352 442.11519999999996 228.57407999999998Q440.73344 230.06464 438.01344 230.06464ZM448.87168 229.76V214.528H454.70336000000003Q456.27008 214.528 457.33632 215.09375999999997Q458.40256 215.65952 458.94656 216.60608Q459.49056 217.55264 459.49056 218.72768V219.24992Q459.49056 220.1856 458.9792 221.0016Q458.46784 221.8176 457.44512000000003 222.25279999999998V222.64448Q458.20672 222.73152 458.6528 223.23199999999997Q459.09888 223.73247999999998 459.09888 224.49408V229.76H456.22656V225.19039999999998Q456.22656 224.66816 455.95456 224.34176Q455.68256 224.01536 455.05152000000004 224.01536H451.744V229.76ZM451.744 221.2736H454.48576Q455.53024000000005 221.2736 456.07424000000003 220.77312Q456.61824 220.27264 456.61824 219.40223999999998V219.14112Q456.61824 218.37951999999999 456.07424000000003 217.82464Q455.53024000000005 217.26976 454.48576 217.26976H451.744ZM486.0160000000001 230.06464Q484.01408000000004 230.06464 482.65408 229.33568Q481.29408000000006 228.60672 480.60864000000004 227.34464Q479.92320000000007 226.08256 479.92320000000007 224.49408V223.84127999999998H482.79552000000007V224.36352Q482.79552000000007 225.7344 483.60064000000006 226.5504Q484.40576000000004 227.3664 486.0595200000001 227.3664Q487.36512000000005 227.3664 487.99616000000003 226.80064Q488.6272000000001 226.23488 488.6272000000001 225.45152Q488.6272000000001 224.95103999999998 488.3878400000001 224.52671999999998Q488.14848000000006 224.1024 487.5174400000001 223.78688Q486.88640000000004 223.47136 485.71136000000007 223.27552Q484.18816000000004 223.0144 483.00224000000003 222.51391999999998Q481.8163200000001 222.01344 481.13088000000005 221.1104Q480.4454400000001 220.20736 480.4454400000001 218.70592V218.57536Q480.4454400000001 217.33504 481.09824000000003 216.34496Q481.75104000000005 215.35487999999998 482.93696000000006 214.78911999999997Q484.12288000000007 214.22335999999999 485.71136000000007 214.22335999999999Q487.5174400000001 214.22335999999999 488.7577600000001 214.87615999999997Q489.9980800000001 215.52895999999998 490.6400000000001 216.60608Q491.28192000000007 217.6832 491.28192000000007 218.92352V219.70687999999998H488.40960000000007V219.18464Q488.40960000000007 218.27071999999998 487.70240000000007 217.59616Q486.99520000000007 216.92159999999998 485.71136000000007 216.92159999999998Q484.6451200000001 216.92159999999998 484.00320000000005 217.36768Q483.36128 217.81376 483.36128 218.57536Q483.36128 219.35872 484.04672000000005 219.83744000000002Q484.73216 220.31616 486.62528000000003 220.66431999999998Q489.01888 221.07775999999998 490.28096000000005 222.11136Q491.5430400000001 223.14496 491.5430400000001 225.14687999999998V225.408Q491.5430400000001 227.51872 490.0633600000001 228.79167999999999Q488.5836800000001 230.06464 486.0160000000001 230.06464ZM500.29056 229.76V217.26976H496.24320000000006V214.528H507.21024000000006V217.26976H503.16288000000003V229.76ZM512.58496 229.76V214.528H518.41664Q519.9833600000001 214.528 521.0496 215.09375999999997Q522.11584 215.65952 522.65984 216.60608Q523.20384 217.55264 523.20384 218.72768V219.24992Q523.20384 220.1856 522.6924799999999 221.0016Q522.18112 221.8176 521.1584 222.25279999999998V222.64448Q521.9200000000001 222.73152 522.36608 223.23199999999997Q522.8121600000001 223.73247999999998 522.8121600000001 224.49408V229.76H519.93984V225.19039999999998Q519.93984 224.66816 519.6678400000001 224.34176Q519.39584 224.01536 518.7648 224.01536H515.45728V229.76ZM515.45728 221.2736H518.19904Q519.24352 221.2736 519.7875200000001 220.77312Q520.3315200000001 220.27264 520.3315200000001 219.40223999999998V219.14112Q520.3315200000001 218.37951999999999 519.7875200000001 217.82464Q519.24352 217.26976 518.19904 217.26976H515.45728ZM528.70912 229.76V214.528H538.32704V217.26976H531.58144V220.75135999999998H538.06592V223.49311999999998H531.58144V227.01824H538.58816V229.76ZM543.17952 229.76 546.81344 214.528H552.20992L555.84384 229.76H552.84096L552.10112 226.49599999999998H546.92224L546.1824 229.76ZM547.53152 223.75423999999998H551.4700799999999L549.70752 215.96416H549.31584ZM559.2601599999999 229.76V214.528H564.30848L565.1788799999999 225.97376V228.19328H565.70112V225.97376L566.57152 214.528H571.61984V229.76H569.00864V219.57631999999998L569.26976 216.09472H568.74752L567.616 229.76H563.30752L562.13248 216.09472H561.61024L561.87136 219.57631999999998V229.76ZM576.4940799999999 229.76V214.528H586.112V217.26976H579.3664V220.75135999999998H585.85088V223.49311999999998H579.3664V227.01824H586.37312V229.76ZM592.22656 229.76V214.528H598.05824Q599.62496 214.528 600.6912 215.09375999999997Q601.75744 215.65952 602.30144 216.60608Q602.8454399999999 217.55264 602.8454399999999 218.72768V219.24992Q602.8454399999999 220.1856 602.3340799999999 221.0016Q601.8227199999999 221.8176 600.8 222.25279999999998V222.64448Q601.5616 222.73152 602.0076799999999 223.23199999999997Q602.45376 223.73247999999998 602.45376 224.49408V229.76H599.5814399999999V225.19039999999998Q599.5814399999999 224.66816 599.30944 224.34176Q599.03744 224.01536 598.4064 224.01536H595.0988799999999V229.76ZM595.0988799999999 221.2736H597.8406399999999Q598.8851199999999 221.2736 599.42912 220.77312Q599.97312 220.27264 599.97312 219.40223999999998V219.14112Q599.97312 218.37951999999999 599.42912 217.82464Q598.8851199999999 217.26976 597.8406399999999 217.26976H595.0988799999999ZM613.4425600000001 230.06464Q611.44064 230.06464 610.08064 229.33568Q608.72064 228.60672 608.0352 227.34464Q607.3497600000001 226.08256 607.3497600000001 224.49408V223.84127999999998H610.22208V224.36352Q610.22208 225.7344 611.0272 226.5504Q611.8323200000001 227.3664 613.48608 227.3664Q614.79168 227.3664 615.42272 226.80064Q616.05376 226.23488 616.05376 225.45152Q616.05376 224.95103999999998 615.8144 224.52671999999998Q615.5750400000001 224.1024 614.9440000000001 223.78688Q614.3129600000001 223.47136 613.13792 223.27552Q611.61472 223.0144 610.4288 222.51391999999998Q609.24288 222.01344 608.55744 221.1104Q607.8720000000001 220.20736 607.8720000000001 218.70592V218.57536Q607.8720000000001 217.33504 608.5248000000001 216.34496Q609.1776000000001 215.35487999999998 610.3635200000001 214.78911999999997Q611.54944 214.22335999999999 613.13792 214.22335999999999Q614.9440000000001 214.22335999999999 616.1843200000001 214.87615999999997Q617.4246400000001 215.52895999999998 618.06656 216.60608Q618.70848 217.6832 618.70848 218.92352V219.70687999999998H615.8361600000001V219.18464Q615.8361600000001 218.27071999999998 615.12896 217.59616Q614.4217600000001 216.92159999999998 613.13792 216.92159999999998Q612.07168 216.92159999999998 611.42976 217.36768Q610.7878400000001 217.81376 610.7878400000001 218.57536Q610.7878400000001 219.35872 611.47328 219.83744000000002Q612.15872 220.31616 614.0518400000001 220.66431999999998Q616.4454400000001 221.07775999999998 617.70752 222.11136Q618.9696 223.14496 618.9696 225.14687999999998V225.408Q618.9696 227.51872 617.48992 228.79167999999999Q616.0102400000001 230.06464 613.4425600000001 230.06464Z" fill="#3e3428" opacity=".8"/></svg></h1>
+              <p class="lead">Les outils gratuits de rflh.fr pour rendre ton live Twitch plus beau. Tu règles, tu copies un lien, tu le colles dans OBS.</p>
+            </div>
+            <div class="lower-third"><b>EN DIRECT</b><span>Outils pour streamers · 100 % gratuits</span></div>
+            <div class="countdown" aria-hidden="true"><div class="ring"><span id="count">3</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="lamp" aria-hidden="true"><span class="sign">ANTENNE</span><small id="lamp-label">mise en route…</small></div>
+        <div class="vu" aria-hidden="true">
+          <div class="vu-label"><span>AUDIO</span><span>L · R</span></div>
+          <div class="meters"><div class="meter"><i id="vuL"></i></div><div class="meter"><i id="vuR"></i></div></div>
+        </div>
+        <div class="pills"><span class="pill">Gratuit</span><span class="pill">Fait pour OBS</span><span class="pill">Rien à installer</span><span class="pill">Made in France</span></div>
+      </div>
+    </section>
+
+    <div class="section-title"><h2>Les sources</h2><code>MULTIVIEW · 5 ENTRÉES</code></div>
+    <div class="multiview">
+      <a class="source" href="talkbox/">
+        <div class="monitor">
+          <div class="mon-head"><span class="tally">CAM 1 · TALKBOX</span><span>CHAT</span></div>
+          <div class="glass">
+            <div class="content s-talkbox" aria-hidden="true">
+              <div class="chatfeed">
+                <div class="bubble" style="--c:#ff7a00"><b>Streamer</b>Bienvenue sur le live !</div>
+                <div class="bubble" style="--c:#ff69b4"><b>Luna_Gaming</b>trop bien le chat 😍</div>
+                <div class="bubble" style="--c:#4dd2ff"><b>MaxDu45</b>GG pour la game</div>
+                <div class="bubble" style="--c:#2ecc71"><b>ModoSympa</b>Rejoignez le Discord !</div>
+                <div class="bubble" style="--c:#ffd23f"><b>PetitViewer42</b>première fois ici 👋</div>
+                <div class="bubble" style="--c:#b48cff"><b>DriftKing</b>drift parfait</div>
+                <div class="bubble" style="--c:#ff4d4d"><b>Turbo_Noa</b>on joue après ?</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <h3>TalkBox <span class="tag">Nouveau</span></h3>
+          <p class="plateformes"><span class="pf pf-twitch">Twitch</span></p>
+          <p>Ton chat Twitch affiché en stylé sur ton stream.</p>
+          <ul class="feats">
+            <li>5 thèmes : Bulles, Néon, Rétro, rflh, Minimal</li>
+            <li>Emotes Twitch, BTTV, 7TV et FFZ</li>
+            <li>Suit la modération de ton chat</li>
+          </ul>
+          <span class="take">PRENDRE L'ANTENNE →</span>
+        </div>
+      </a>
+
+      <a class="source" href="/queuebeat/">
+        <div class="monitor">
+          <div class="mon-head"><span class="tally">CAM 2 · QUEUEBEAT</span><span>MUSIQUE</span></div>
+          <div class="glass">
+            <div class="content s-queuebeat" aria-hidden="true">
+              <span class="request">🎵 Demande de Luna_Gaming</span>
+              <div class="player">
+                <div class="cover"></div>
+                <div class="track"><b>Ton son du moment</b><small>en direct de Spotify</small><div class="bar"><i></i></div></div>
+                <div class="eq"><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <h3>QueueBeat</h3>
+          <p class="plateformes"><span class="pf pf-twitch">Twitch</span></p>
+          <p>La musique que tu écoutes, affichée sur ton live, et ton chat qui choisit les sons.</p>
+          <ul class="feats">
+            <li>Overlay « en écoute » Spotify</li>
+            <li>Demandes de sons avec les points de chaîne</li>
+            <li>Version Pro pour les membres du Discord</li>
+          </ul>
+          <span class="take">PRENDRE L'ANTENNE →</span>
+        </div>
+      </a>
+
+      <a class="source" href="strike-a-pause/">
+        <div class="monitor">
+          <div class="mon-head"><span class="tally">CAM 3 · STRIKE A PAUSE</span><span>ÉCRANS</span></div>
+          <div class="glass">
+            <div class="content s-pause" aria-hidden="true">
+              <i class="f f1"></i><i class="f f2"></i><i class="f f3"></i>
+              <b class="e-titre">Ça commence bientôt</b>
+              <span class="e-chrono" id="e-chrono">04:59</span>
+              <span class="e-jauge"><i></i></span>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <h3>Strike a Pause <span class="tag">Nouveau</span></h3>
+          <p class="plateformes"><span class="pf pf-twitch">Twitch</span><span class="pf pf-youtube">YouTube</span></p>
+          <p>Tes écrans de début, de pause et de fin de live.</p>
+          <ul class="feats">
+            <li>Compte à rebours, chrono et confettis</li>
+            <li>4 thèmes, ton chat en direct à l'écran</li>
+            <li>Bandeau de messages et tes liens</li>
+          </ul>
+          <span class="take">PRENDRE L'ANTENNE →</span>
+        </div>
+      </a>
+
+      <a class="source" href="ovation/">
+        <div class="monitor">
+          <div class="mon-head"><span class="tally">CAM 4 · OVATION</span><span>ALERTES</span></div>
+          <div class="glass">
+            <div class="content s-ovation" aria-hidden="true">
+              <i class="cf" style="--x:12%;--d:0s;--c:#ffd23f"></i><i class="cf" style="--x:28%;--d:-.8s;--c:#ff5fa2"></i><i class="cf" style="--x:47%;--d:-1.6s;--c:#3da5ff"></i>
+              <i class="cf" style="--x:63%;--d:-.4s;--c:#2ecc71"></i><i class="cf" style="--x:80%;--d:-1.2s;--c:#9147ff"></i><i class="cf" style="--x:92%;--d:-2s;--c:#ffd23f"></i>
+              <div class="mini-alerte">
+                <span class="ma-av">L<i>⭐</i></span>
+                <span class="ma-txt"><small>NOUVEL ABONNÉ !</small><b>Luna_Gaming</b><em>en <u>Tier 1</u></em></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <h3>Ovation <span class="tag">Nouveau</span></h3>
+          <p class="plateformes"><span class="pf pf-twitch">Twitch</span></p>
+          <p>Une alerte animée à chaque soutien de tes viewers.</p>
+          <ul class="feats">
+            <li>Subs, subs offerts, bits et raids, sans compte</li>
+            <li>Follows et points de chaîne en option</li>
+            <li>4 thèmes, sons sans droits, confettis</li>
+          </ul>
+          <span class="take">PRENDRE L'ANTENNE →</span>
+        </div>
+      </a>
+      <a class="source" href="pssst/">
+        <div class="monitor">
+          <div class="mon-head"><span class="tally">CAM 5 · PSSST</span><span>MESSAGES</span></div>
+          <div class="glass">
+            <div class="content s-pssst" aria-hidden="true">
+              <div class="mini-bulle mb1"><small>Pssst…</small>💜 Abonne-toi !</div>
+              <div class="mini-bulle mb2"><small>Pssst…</small>💬 Rejoins le Discord</div>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <h3>Pssst <span class="tag">Nouveau</span></h3>
+          <p class="plateformes"><span class="pf pf-twitch">Twitch</span><span class="pf pf-youtube">YouTube</span></p>
+          <p>Tes messages qui surgissent au hasard pendant ton live.</p>
+          <ul class="feats">
+            <li>« Abonne-toi », « Rejoins le Discord »… tes textes</li>
+            <li>Toutes les X à Y minutes, dans un coin au hasard</li>
+            <li>4 thèmes, petit son « pop »</li>
+          </ul>
+          <span class="take">PRENDRE L'ANTENNE →</span>
+        </div>
+      </a>
+    </div>
+
+    <p class="note-yt"><span class="pf pf-youtube">YouTube</span><span>Tu streames sur YouTube ? <b>Strike a Pause</b> et <b>Pssst</b> marchent déjà pour toi. TalkBox, QueueBeat et Ovation sont pour Twitch, pas encore disponibles sur YouTube.</span></p>
+
+    <section class="fans" aria-labelledby="fans-titre">
+      <div class="fans-tete">
+        <h2 id="fans-titre">Ils utilisent La Régie<small>Des streamers qui ont mis nos outils dans leur live</small></h2>
+        <button type="button" class="rejoindre" id="ouvrir-fan">+ AJOUTE TA CHAÎNE</button>
+      </div>
+      <div class="crawl">
+        <div class="crawl-tag" aria-hidden="true">À L'<br>ANTENNE</div>
+        <div class="crawl-vue"><div class="crawl-piste" id="piste"></div></div>
+      </div>
+      <p class="fans-legende" id="fans-legende">
+        <span><i class="o-talkbox"></i>TalkBox</span><span><i class="o-queuebeat"></i>QueueBeat</span><span><i class="o-strike-a-pause"></i>Strike a Pause</span><span><i class="o-ovation"></i>Ovation</span><span><i class="o-pssst"></i>Pssst</span>
+      </p>
+    </section>
+
+    <dialog class="form-fan" id="form-fan" aria-labelledby="form-fan-titre">
+      <form id="fan-form" method="dialog">
+        <h3 id="form-fan-titre">Ajoute ta chaîne</h3>
+        <p>Ta photo de profil et ton pseudo défileront dans le bandeau, avec un lien vers ta chaîne. Chaque demande est vérifiée avant d'apparaître.</p>
+        <div>
+          <label class="title" for="fan-chaine" style="font-weight:600;display:block;margin-bottom:6px">Ton pseudo Twitch</label>
+          <div class="chan"><span>twitch.tv/</span><input id="fan-chaine" name="chaine" required maxlength="60" autocomplete="off" spellcheck="false" placeholder="tachaine"></div>
+        </div>
+        <fieldset>
+          <legend>Les outils que tu utilises</legend>
+          <label class="c"><input type="checkbox" name="outils[]" value="talkbox"> TalkBox</label>
+          <label class="c"><input type="checkbox" name="outils[]" value="queuebeat"> QueueBeat</label>
+          <label class="c"><input type="checkbox" name="outils[]" value="strike-a-pause"> Strike a Pause</label>
+          <label class="c"><input type="checkbox" name="outils[]" value="ovation"> Ovation</label>
+          <label class="c"><input type="checkbox" name="outils[]" value="pssst"> Pssst</label>
+        </fieldset>
+        <label class="c"><input type="checkbox" name="regles" value="oui" required> J'utilise vraiment ces outils sur mes lives</label>
+        <div class="piege" aria-hidden="true"><label>Ne pas remplir <input name="site_web" tabindex="-1" autocomplete="off"></label></div>
+        <p class="retour" id="fan-retour" role="status"></p>
+        <div class="actions">
+          <button type="button" class="btn-f" id="fermer-fan">Annuler</button>
+          <button type="submit" class="btn-f ok" id="envoyer-fan">Envoyer</button>
+        </div>
+      </form>
+    </dialog>
+
+    <section class="desk">
+      <div>
+        <h2>Comment ça marche <small>CONSOLE DE MIXAGE</small></h2>
+        <div class="keys">
+          <div class="key" style="--glow:#b48cff"><span class="btn">01</span><b>Choisis une source</b><span>TalkBox pour ton chat, QueueBeat pour ta musique, Strike a Pause pour tes écrans.</span></div>
+          <div class="key" style="--glow:#ff8fc0"><span class="btn">02</span><b>Règle-la</b><span>Thème, couleurs, taille : tu vois le résultat en direct.</span></div>
+          <div class="key" style="--glow:#6ee7a0"><span class="btn">03</span><b>Colle dans OBS</b><span>Ajoute une source « Navigateur » avec ton lien. C'est tout.</span></div>
+        </div>
+      </div>
+      <div class="faders" aria-hidden="true">
+        <div class="fader"><div class="slot"><span class="knob" style="--fc:#b48cff"></span></div>CAM1</div>
+        <div class="fader"><div class="slot"><span class="knob" style="--fc:#1db954"></span></div>CAM2</div>
+        <div class="fader"><div class="slot"><span class="knob" style="--fc:#ffd23f"></span></div>MIC</div>
+        <div class="fader"><div class="slot"><span class="knob" style="--fc:#ff3b30"></span></div>MAST</div>
+      </div>
+    </section>
+
+    <section class="faq-regie" aria-labelledby="faq-regie-titre">
+      <div class="section-title"><h2 id="faq-regie-titre">Les questions qu'on me pose</h2><code>FAQ</code></div>
+      <div class="faq-liste">
+        <details>
+          <summary>C'est vraiment gratuit ?</summary>
+          <p>Oui, à 100 %. Pas d'abonnement, pas de version payante cachée, pas de pub sur ton stream. Je fais ces outils parce que j'en avais besoin pour mes propres lives.</p>
+        </details>
+        <details>
+          <summary>Il faut créer un compte ?</summary>
+          <p>Non. Tu règles ton outil sur la page, tu copies le lien, et c'est tout. Tes réglages sont dans le lien lui-même. Seul QueueBeat te demande de connecter Spotify et Twitch, pour lire ta musique et les demandes de ton chat.</p>
+        </details>
+        <details>
+          <summary>Ça marche avec Streamlabs ou un autre logiciel qu'OBS ?</summary>
+          <p>Oui, avec tout logiciel qui sait ajouter une source « Navigateur » (ou « Browser Source ») : OBS Studio, Streamlabs Desktop, Meld Studio… Colle le lien, mets la taille indiquée, c'est prêt.</p>
+        </details>
+        <details>
+          <summary>Et si je stream sur YouTube ?</summary>
+          <p>Strike a Pause marche déjà pour toi (décoche juste la case du chat), et Pssst aussi. TalkBox, QueueBeat et Ovation sont faits pour Twitch et ne sont pas encore disponibles sur YouTube.</p>
+        </details>
+        <details>
+          <summary>Qu'est-ce que vous enregistrez sur moi ?</summary>
+          <p>Presque rien. TalkBox et Strike a Pause lisent ton chat Twitch en simple spectateur, directement depuis OBS : rien ne passe par rflh.fr et rien n'est gardé. Si tu t'ajoutes au bandeau, on garde ton pseudo Twitch, ta photo de profil et les outils que tu as cochés, rien de plus.</p>
+        </details>
+        <details>
+          <summary>Est-ce que ça va ralentir mon PC ou mon stream ?</summary>
+          <p>Non, ce sont de petites pages web très légères. Si tu veux économiser encore un peu, coche « Arrêter la source quand elle n'est pas visible » dans les propriétés de la source.</p>
+        </details>
+        <details>
+          <summary>J'ai trouvé un bug ou j'ai une idée d'outil</summary>
+          <p>Dis-le sur le <a href="https://discord.gg/Qcf6BAZJ5z">Discord rflh.fr</a> ou par la page <a href="/contact.html">Contact</a>. Les idées des streamers décident des prochains outils de La Régie.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <footer>La Régie, par <a href="/">rflh.fr</a> · <a href="https://twitch.tv/rflhz">twitch.tv/rflhz</a> · Pas affilié à Twitch ni à Spotify.</footer>
+  <div id="toast" role="status"></div>
+  <script src="../script.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const body = document.body;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const monitors = [...document.querySelectorAll('.monitor')];
+      const start = performance.now();
+
+      // Timecode qui défile (heures:minutes:secondes:images, à 25 images/s)
+      const tc = document.getElementById('tc');
+      const pad = (n) => String(n).padStart(2, '0');
+      (function tick() {
+        const f = Math.floor((performance.now() - start) / 40);
+        tc.textContent = pad(Math.floor(f / 90000)) + ':' + pad(Math.floor(f / 1500) % 60) + ':' + pad(Math.floor(f / 25) % 60) + ':' + pad(f % 25);
+        requestAnimationFrame(tick);
+      })();
+
+      function goLive() {
+        body.classList.add('live');
+        document.getElementById('pgm').classList.add('onair');
+        document.getElementById('lamp-label').textContent = 'la régie est ouverte';
+      }
+
+      // Mise en route : les écrans s'allument un par un, puis compte à rebours.
+      if (reduce) {
+        body.classList.remove('boot');
+        goLive();
+      } else if (window.rgArrivee) {
+        // On arrive par la transition « télé » : les écrans s'allument, sans compte à rebours
+        document.querySelector('.countdown').remove();
+        monitors.forEach((m, i) => setTimeout(() => m.classList.add('on'), 450 + i * 120));
+        setTimeout(() => { body.classList.remove('boot'); goLive(); }, 450 + monitors.length * 120 + 500);
+      } else {
+        monitors.forEach((m, i) => setTimeout(() => m.classList.add('on'), 120 + i * 170));
+        setTimeout(() => body.classList.remove('boot'), 120 + monitors.length * 170 + 600);
+        const count = document.getElementById('count');
+        const ring = document.querySelector('.countdown .ring');
+        const t0 = performance.now() + 350;
+        const total = 2100;
+        (function countdown(now) {
+          const e = now - t0;
+          if (e >= total) { goLive(); return; }
+          if (e > 0) {
+            count.textContent = 3 - Math.floor(e / (total / 3));
+            ring.style.setProperty('--p', ((e % (total / 3)) / (total / 3)).toFixed(3) + 'turn');
+          }
+          requestAnimationFrame(countdown);
+        })(performance.now());
+      }
+
+      // Mini compte à rebours de la carte Strike a Pause
+      const ec = document.getElementById('e-chrono');
+      if (ec) { let r = 299; setInterval(() => { r = r > 0 ? r - 1 : 299; ec.textContent = String(Math.floor(r / 60)).padStart(2, '0') + ':' + String(r % 60).padStart(2, '0'); }, 1000); }
+      // ---------- Bandeau « Ils utilisent La Régie » ----------
+      (function () {
+        const piste = document.getElementById('piste');
+        const COULEURS = ['#9147ff', '#ff5fa2', '#3da5ff', '#2ecc71', '#ff7a00', '#e8553d'];
+        const couleur = (t) => { let h = 0; for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return COULEURS[h % COULEURS.length]; };
+        const OUTILS = ['talkbox', 'queuebeat', 'strike-a-pause', 'ovation', 'pssst'];
+
+        function carte(s) {
+          const vide = !s;
+          const a = document.createElement(vide ? 'div' : 'a');
+          a.className = 'fan' + (vide ? ' vide' : '');
+          if (!vide) {
+            a.href = 'https://www.twitch.tv/' + encodeURIComponent(s.chaine);
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.setAttribute('aria-label', s.nom + ' sur Twitch');
+          }
+          const rond = document.createElement('span');
+          rond.className = 'fan-photo';
+          rond.style.setProperty('--c', vide ? 'transparent' : couleur(s.chaine));
+          if (!vide && s.photo && /^photos\/[a-z0-9_-]+\.jpg$/.test(s.photo)) {
+            const img = document.createElement('img');
+            img.src = 'ils-lutilisent/streams/' + s.photo;
+            img.alt = '';
+            img.loading = 'lazy';
+            img.onerror = () => { img.remove(); rond.textContent = s.nom.charAt(0).toUpperCase(); };
+            rond.append(img);
+          } else {
+            rond.textContent = vide ? '?' : s.nom.charAt(0).toUpperCase();
+          }
+          const nom = document.createElement('span');
+          nom.className = 'fan-nom';
+          nom.textContent = vide ? 'Ta chaîne ici' : s.nom;
+          const outils = document.createElement('span');
+          outils.className = 'fan-outils';
+          if (!vide) for (const o of OUTILS) if ((s.outils || []).includes(o)) { const i = document.createElement('i'); i.className = 'o-' + o; outils.append(i); }
+          a.append(rond, nom, outils);
+          return a;
+        }
+
+        function remplir(liste) {
+          // Mélangé pour que tout le monde passe en premier de temps en temps
+          liste = liste.slice().sort(() => Math.random() - .5);
+          const elements = liste.length ? liste : [null, null, null, null, null, null];
+          piste.textContent = '';
+          // On répète la liste pour remplir au moins deux largeurs d'écran, puis on la double : la boucle est invisible
+          const largeur = piste.parentElement.clientWidth || 1000;
+          let groupe = [];
+          while (groupe.length * 132 < largeur + 132 || groupe.length < 6) groupe = groupe.concat(elements);
+          for (const s of groupe.concat(groupe)) {
+            const c = carte(s);
+            if (groupe.length && piste.children.length >= groupe.length) { c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; }
+            piste.append(c);
+          }
+          piste.style.setProperty('--duree', Math.max(20, groupe.length * 2.6) + 's');
+        }
+
+        fetch('ils-lutilisent/streams/streams.json', { cache: 'no-store' })
+          .then((r) => (r.ok ? r.json() : { streams: [] }))
+          .catch(() => ({ streams: [] }))
+          .then((d) => remplir(Array.isArray(d && d.streams) ? d.streams.filter((s) => s && /^[a-z0-9_]{3,25}$/.test(s.chaine)) : []));
+
+        // La fenêtre d'inscription
+        const dlg = document.getElementById('form-fan');
+        const form = document.getElementById('fan-form');
+        const retour = document.getElementById('fan-retour');
+        const envoyer = document.getElementById('envoyer-fan');
+        const dire = (texte, bien) => { retour.textContent = texte; retour.className = 'retour ' + (bien ? 'bien' : 'mal'); };
+        document.getElementById('ouvrir-fan').addEventListener('click', () => { retour.className = 'retour'; dlg.showModal(); });
+        document.getElementById('fermer-fan').addEventListener('click', () => dlg.close());
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!form.querySelector('input[name="outils[]"]:checked')) { dire('Coche au moins un outil que tu utilises.', false); return; }
+          envoyer.disabled = true;
+          try {
+            const r = await fetch('ils-lutilisent/inscrire.php', { method: 'POST', body: new FormData(form) });
+            const d = await r.json().catch(() => ({ ok: false, erreur: 'Réponse inattendue du serveur.' }));
+            if (d.ok) { dire('C\'est envoyé ! Ta chaîne apparaîtra dans le bandeau dès que ta demande sera validée.', true); form.reset(); }
+            else dire(d.erreur || 'Ça n\'a pas marché. Réessaie plus tard.', false);
+          } catch (err) {
+            dire('Impossible de joindre le serveur. Vérifie ta connexion.', false);
+          }
+          envoyer.disabled = false;
+        });
+      })();
+
+      // Vumètres et faders qui bougent tout seuls
+      const vu = [document.getElementById('vuL'), document.getElementById('vuR')];
+      let level = [30, 30];
+      setInterval(() => {
+        vu.forEach((el, i) => {
+          level[i] = Math.max(8, Math.min(96, level[i] * 0.55 + (25 + Math.random() * 70) * 0.45));
+          el.style.height = (reduce ? 55 : level[i]) + '%';
+          el.style.setProperty('--h', el.parentElement.clientHeight + 'px');
+        });
+      }, 110);
+      const knobs = [...document.querySelectorAll('.knob')];
+      const moveKnobs = () => knobs.forEach((k) => k.style.setProperty('--v', (25 + Math.random() * 60).toFixed(0) + '%'));
+      moveKnobs();
+      if (!reduce) setInterval(moveKnobs, 2600);
+
+    })();
+  </script>
+</body>
+</html>
