@@ -19,6 +19,8 @@ Ton chat Twitch affiché en stylé sur ton stream. 5 thèmes, emotes Twitch, BTT
 | [`overlay.css`](overlay.css) | les 5 thèmes |
 | [`parser.js`](parser.js) | lit les messages du chat et trouve les emotes (aussi utilisé par Strike a Pause et Ovation) |
 
+Le panneau **Personnaliser** (police, couleurs, arrondi, bordure, ombre) vient du dossier partagé [`../commun`](../commun).
+
 Tous les réglages sont dans le lien : rien n'est envoyé à rflh.fr.
 
 ← [Retour à La Régie](../../README.md)

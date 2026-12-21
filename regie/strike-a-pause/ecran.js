@@ -17,7 +17,7 @@
   const ecran = pick('e', ['debut', 'pause', 'fin'], 'debut');
   const cfg = {
     ecran,
-    theme: pick('theme', ['rflh', 'neon', 'retro', 'minimal'], 'rflh'),
+    theme: pick('theme', ['rflh', 'bulles', 'neon', 'retro', 'minimal'], 'rflh'),
     accent: /^#[0-9a-f]{6}$/i.test(q.get('accent') || '') ? q.get('accent') : '#9147ff',
     channel: P.cleanChannel(q.get('ch')),
     minutes: num('min', 5, 0, 600),
@@ -70,6 +70,7 @@
     neon: [cfg.accent, '#00e5ff', '#ff3df2', '#ffe600'],
     retro: ['#a6ffa6', '#fff36b', '#6bdcff', '#ff8f6b'],
     minimal: [cfg.accent, '#ffffff', '#9aa7bd', '#ffd27a'],
+    bulles: [cfg.accent, '#4d7cff', '#ff5fa2', '#2ecc71'],
   };
   const couleurs = PALETTES[cfg.theme];
 
@@ -88,6 +89,18 @@
     });
   } else if (cfg.theme === 'neon') {
     deco.innerHTML = '<div class="soleil"></div><div class="grille"></div>';
+  } else if (cfg.theme === 'bulles') {
+    // Des bulles qui remontent doucement
+    for (let n = 0; n < 16; n++) {
+      const i = document.createElement('i');
+      const t = 40 + ((n * 53) % 130);
+      i.className = 'bul';
+      i.style.cssText = `left:${(n * 127) % 1880}px;width:${t}px;height:${t}px`;
+      i.style.setProperty('--duree', (11 + (n % 5) * 3) + 's');
+      i.style.setProperty('--retard', (-n * 2.3) + 's');
+      i.style.setProperty('--c', couleurs[n % couleurs.length]);
+      deco.appendChild(i);
+    }
   } else if (cfg.theme === 'retro') {
     deco.innerHTML = '<div class="cadre"></div>';
   } else {

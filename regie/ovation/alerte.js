@@ -16,7 +16,7 @@
   const TYPES = ['follow', 'sub', 'gift', 'bits', 'raid', 'points'];   // « sub » couvre aussi les resubs
   const cfg = {
     channel: P.cleanChannel(q.get('ch')),
-    theme: pick('theme', ['rflh', 'neon', 'retro', 'minimal'], 'rflh'),
+    theme: pick('theme', ['rflh', 'bulles', 'neon', 'retro', 'minimal'], 'rflh'),
     pos: pick('pos', ['haut', 'centre', 'bas'], 'haut'),
     accent: /^#[0-9a-f]{6}$/i.test(q.get('accent') || '') ? q.get('accent') : '#9147ff',
     taille: num('taille', 100, 50, 160),

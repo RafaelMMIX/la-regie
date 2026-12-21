@@ -34,6 +34,16 @@
 
 <br>
 
+## 🎨 Ton style
+
+<img src="docs/bulles.png" alt="Le thème Bulles dans TalkBox, Strike a Pause, Ovation, Pssst et QueueBeat" width="100%">
+
+- **5 thèmes dans chaque outil** : rflh, **Bulles**, Néon, Rétro et Minimal (QueueBeat : Verre ou Bulles).
+- **Un panneau « Personnaliser »** pour aller plus loin : 10 polices, couleur et transparence du fond, couleur du texte, arrondi, bordure, ombre… et le fond de l'écran pour Strike a Pause.
+- Chaque réglage reste celui du thème tant que tu ne le changes pas. Le code est dans [`regie/commun`](regie/commun).
+
+<br>
+
 ## 🎚️ Comment ça marche
 
 <img src="docs/etapes.png" alt="1. Choisis un outil, 2. Règle-le, 3. Colle le lien dans OBS" width="100%">
@@ -124,6 +134,7 @@ Ouvre une <a href="../../issues">issue</a> ou viens sur le <a href="https://disc
 | [`regie/strike-a-pause`](regie/strike-a-pause) | ☕ Strike a Pause |
 | [`regie/ovation`](regie/ovation) | 👏 Ovation |
 | [`regie/pssst`](regie/pssst) | 🤫 Pssst |
+| [`regie/commun`](regie/commun) | 🎨 la personnalisation, partagée par tous les outils |
 | [`regie/ils-lutilisent`](regie/ils-lutilisent) | 📺 le bandeau « Ils utilisent La Régie » (PHP) |
 | [`regie/index.html`](regie/index.html) | 🎛️ la page de La Régie |
 

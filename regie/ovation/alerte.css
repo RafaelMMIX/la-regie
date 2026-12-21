@@ -40,6 +40,17 @@ html, body { margin: 0; width: 100%; height: 100%; background: transparent; over
 [data-theme="rflh"] .alerte .detail { font-weight: 600; }
 [data-theme="rflh"] .alerte .detail b { color: #3e3428; background: #ffd23f; padding: 0 10px; border-radius: 8px; }
 
+/* ---------- Thème Bulles (comme TalkBox) ---------- */
+[data-theme="bulles"] .alerte { background: rgba(18, 18, 28, .85); color: #fff; border-radius: 42px 42px 42px 12px; border-left: 9px solid var(--accent); padding: 26px 48px 26px 28px;
+  font-family: 'Nunito', sans-serif; box-shadow: 0 12px 36px rgba(0, 0, 0, .4); }
+[data-theme="bulles"] .alerte .avatar { border: 6px solid var(--accent); background: #1f1f30; font: 900 70px 'Nunito', sans-serif; color: #fff; }
+[data-theme="bulles"] .alerte .avatar .ico { background: #12121c; border: 4px solid var(--accent); }
+[data-theme="bulles"] .alerte .titre { font-weight: 900; font-size: 28px; color: var(--accent); filter: brightness(1.35); }
+[data-theme="bulles"] .alerte .nom { font-weight: 900; font-size: 76px; }
+[data-theme="bulles"] .alerte .detail { font-weight: 700; }
+[data-theme="bulles"] .alerte .detail b { color: #fff; background: var(--accent); padding: 0 12px; border-radius: 10px 10px 10px 3px; }
+[data-theme="bulles"] .alerte .message { font-weight: 700; opacity: .85; }
+
 /* ---------- Thème néon ---------- */
 [data-theme="neon"] .alerte { background: rgba(8,4,20,.92); color: #fff; border: 4px solid var(--accent); border-radius: 22px; padding: 26px 46px 26px 30px; font-family: 'Rajdhani', sans-serif;
   box-shadow: 0 0 24px var(--accent), inset 0 0 24px color-mix(in srgb, var(--accent) 45%, transparent); animation-name: entree-neon; animation-duration: .9s; animation-timing-function: linear; }

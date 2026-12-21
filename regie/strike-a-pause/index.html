@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Strike a Pause — écrans de début, pause et fin de live | La Régie · rflh.fr</title>
-  <meta name="description" content="Écrans de live gratuits pour OBS : « Ça commence bientôt » avec compte à rebours, « Je reviens vite » et « Merci ». 4 thèmes, chat en direct, sans compte.">
+  <meta name="description" content="Écrans de live gratuits pour OBS : « Ça commence bientôt » avec compte à rebours, « Je reviens vite » et « Merci ». 5 thèmes, chat en direct, sans compte.">
   <link rel="canonical" href="https://www.rflh.fr/regie/strike-a-pause/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="rflh.fr">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://www.rflh.fr/regie/strike-a-pause/">
   <meta property="og:title" content="Strike a Pause : tes écrans de live">
-  <meta property="og:description" content="« Ça commence bientôt », « Je reviens vite » et « Merci » pour OBS : compte à rebours, chat en direct, 4 thèmes. Gratuit.">
+  <meta property="og:description" content="« Ça commence bientôt », « Je reviens vite » et « Merci » pour OBS : compte à rebours, chat en direct, 5 thèmes. Gratuit.">
   <meta property="og:image" content="https://www.rflh.fr/regie/img/apercu.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -261,6 +261,7 @@
           <span class="title">Thème</span>
           <div class="themes" role="radiogroup" aria-label="Thème">
             <label class="choice"><input type="radio" name="theme" value="rflh" checked><span><i class="theme-swatch sw-rflh2"></i>rflh</span></label>
+            <label class="choice"><input type="radio" name="theme" value="bulles"><span><i class="theme-swatch sw-bulles"></i>Bulles</span></label>
             <label class="choice"><input type="radio" name="theme" value="neon"><span><i class="theme-swatch sw-neon2"></i>Néon</span></label>
             <label class="choice"><input type="radio" name="theme" value="retro"><span><i class="theme-swatch sw-retro2"></i>Rétro</span></label>
             <label class="choice"><input type="radio" name="theme" value="minimal"><span><i class="theme-swatch sw-minimal2"></i>Minimal</span></label>
@@ -320,6 +321,10 @@
           <div class="hint">Un lien par ligne. Ils s'affichent sous le titre.</div>
         </div>
       </section>
+      <section class="card">
+        <h2>5. Personnaliser <span style="font-size:12px;font-weight:700;background:#ffd23f;border:2px solid #3e3428;border-radius:999px;padding:0 8px;vertical-align:3px">Option</span></h2>
+        <div id="perso"></div>
+      </section>
     </div>
 
     <div class="preview-col">
@@ -361,6 +366,7 @@
   <div id="toast" role="status"></div>
   <script src="../../script.js"></script>
   <script src="../talkbox/parser.js"></script>
+  <script src="../commun/perso-ui.js"></script>
   <script src="reglages.js"></script>
   <script src="son.js"></script>
 </body>

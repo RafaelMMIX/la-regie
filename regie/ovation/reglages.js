@@ -50,6 +50,7 @@
     if (s.t !== TOUS.join(',')) p.set('t', s.t || 'aucun');
     const tw = avecConnexion && connexion();
     if (tw && tw.login === s.ch) { p.set('tcid', tw.tcid); p.set('tt', tw.tt); p.set('uid', tw.uid); }
+    if (window.Perso) for (const [k, v] of Perso.params()) p.set(k, v);
     if (extra) for (const [k, v] of Object.entries(extra)) p.set(k, v);
     const base = new URL('alerte.html', location.href).href;
     const qs = p.toString();
@@ -165,5 +166,6 @@
 
   afficherConnexion();
   retourTwitch().then(() => { afficherConnexion(); maj(); });
+  if (window.Perso) Perso.monter($('perso'), { cle: 'ovation', accent: () => $('accent').value, changer: () => maj() });
   maj();
 })();

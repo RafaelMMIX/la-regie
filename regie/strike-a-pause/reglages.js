@@ -53,6 +53,7 @@
     const parEcran = { debut: ['t1', 's1', 'go'], pause: ['t2', 's2'], fin: ['t3', 's3', 'raid'] }[ecran];
     parEcran.forEach((k) => s[k] && p.set(k, s[k]));
     LISTES.forEach((k) => { const v = lignes(s[k]); if (v) p.set(k, v); });
+    if (window.Perso) Perso.params().forEach(([k, v]) => p.set(k, v));
     if (extra) Object.entries(extra).forEach(([k, v]) => p.set(k, v));
     return new URL('ecran.html', location.href).href + '?' + p.toString();
   }
@@ -101,5 +102,6 @@
     });
   });
 
+  if (window.Perso) Perso.monter($('perso'), { cle: 'strike-a-pause', ecran: true, accent: () => $('accent').value, changer: () => maj() });
   maj();
 })();

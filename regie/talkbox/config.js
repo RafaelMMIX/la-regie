@@ -42,6 +42,7 @@
     const p = new URLSearchParams();
     if (s.ch) p.set('ch', s.ch);
     for (const [k, d] of Object.entries(DEFAULTS)) if (s[k] !== d) p.set(k, s[k]);
+    if (window.Perso) for (const [k, v] of Perso.params()) p.set(k, v);
     if (extra) for (const [k, v] of Object.entries(extra)) p.set(k, v);
     const base = new URL('overlay.html', location.href).href;
     const qs = p.toString();
@@ -78,6 +79,8 @@
       if (src !== lastPreview) { lastPreview = src; $('preview').src = src; }
     }, 250);
   }
+
+  if (window.Perso) Perso.monter($('perso'), { cle: 'talkbox', accent: () => $('accent').value, changer: () => update() });
 
   // Charge les derniers réglages, ou ceux d'un lien collé (?ch=...&theme=...)
   try {

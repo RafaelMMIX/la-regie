@@ -34,6 +34,7 @@
     const p = new URLSearchParams();
     for (const m of s.messages) p.append('m', m);
     for (const [k, d] of Object.entries(DEFAUTS)) if (s[k] !== d) p.set(k, s[k]);
+    if (window.Perso) for (const [k, v] of Perso.params()) p.set(k, v);
     if (extra) for (const [k, v] of Object.entries(extra)) p.set(k, v);
     return new URL('bulle.html', location.href).href + '?' + p.toString();
   }
@@ -84,5 +85,6 @@
   $('url').addEventListener('focus', (e) => e.target.select());
   $('copy').addEventListener('click', () => copier($('url').value, $('copy'), 'Copier le lien'));
   $('copy-demo').addEventListener('click', () => copier(lien(lire(), { demo: '1' }), $('copy-demo'), 'Lien de test'));
+  if (window.Perso) Perso.monter($('perso'), { cle: 'pssst', accent: () => $('accent').value, changer: () => maj() });
   maj();
 })();

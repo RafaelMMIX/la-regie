@@ -16,7 +16,9 @@ Une alerte animée à chaque soutien : subs, resubs, subs offerts, bits, raids. 
 | [`reglages.js`](reglages.js) | construit ton lien OBS ; gère la connexion Twitch optionnelle |
 | [`alerte.html`](alerte.html) | la page que tu colles dans OBS |
 | [`alerte.js`](alerte.js) | lit le chat en invité (subs, bits, raids) ; si tu es connecté, écoute les follows et les points via EventSub ; joue un petit jingle créé par le code |
-| [`alerte.css`](alerte.css) | les 4 thèmes et les confettis |
+| [`alerte.css`](alerte.css) | les 5 thèmes (dont Bulles) et les confettis |
+
+Le panneau **Personnaliser** (police, couleurs, arrondi, bordure, ombre) vient du dossier partagé [`../commun`](../commun).
 
 Tous les réglages sont dans le lien : rien n'est envoyé à rflh.fr.
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ovation — alertes Twitch gratuites pour OBS | La Régie · rflh.fr</title>
-  <meta name="description" content="Alertes Twitch gratuites pour OBS : subs, subs offerts, bits, raids, follows et points de chaîne. 4 thèmes, sons sans droits, sans installation.">
+  <meta name="description" content="Alertes Twitch gratuites pour OBS : subs, subs offerts, bits, raids, follows et points de chaîne. 5 thèmes, sons sans droits, sans installation.">
   <link rel="canonical" href="https://www.rflh.fr/regie/ovation/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="rflh.fr">
@@ -216,7 +216,7 @@
     <h1>Tes viewers, en <span>ovation</span>.</h1>
     <p class="tagline"><b>Ovation</b> affiche une alerte animée sur ton stream quand quelqu'un s'abonne, offre des subs, envoie des bits, lance un raid… ou follow.</p>
     <div class="pills">
-      <span class="pill">Gratuit</span><span class="pill">Sans compte</span><span class="pill">4 thèmes</span><span class="pill">Sons sans droits</span>
+      <span class="pill">Gratuit</span><span class="pill">Sans compte</span><span class="pill">5 thèmes</span><span class="pill">Sons sans droits</span>
     </div>
   </header>
 
@@ -276,6 +276,7 @@
           <span class="title">Thème</span>
           <div class="themes" role="radiogroup" aria-label="Thème">
             <label class="choice"><input type="radio" name="theme" value="rflh" checked><span><i class="theme-swatch sw-rflh"></i>rflh</span></label>
+            <label class="choice"><input type="radio" name="theme" value="bulles"><span><i class="theme-swatch sw-bulles"></i>Bulles</span></label>
             <label class="choice"><input type="radio" name="theme" value="neon"><span><i class="theme-swatch sw-neon"></i>Néon</span></label>
             <label class="choice"><input type="radio" name="theme" value="retro"><span><i class="theme-swatch sw-retro"></i>Rétro</span></label>
             <label class="choice"><input type="radio" name="theme" value="minimal"><span><i class="theme-swatch sw-minimal"></i>Minimal</span></label>
@@ -322,6 +323,10 @@
           <input type="text" id="son" placeholder="https://… .mp3" spellcheck="false">
           <div class="hint">Le lien direct d'un fichier audio en ligne. Utilise un son que tu as le droit de diffuser.</div>
         </div>
+      </section>
+      <section class="card">
+        <h2>5. Personnaliser <span style="font-size:12px;font-weight:700;background:#ffd23f;border:2px solid #3e3428;border-radius:999px;padding:0 8px;vertical-align:3px">Option</span></h2>
+        <div id="perso"></div>
       </section>
     </div>
 
@@ -376,6 +381,7 @@
   <div id="toast" role="status"></div>
   <script src="../../script.js"></script>
   <script src="../talkbox/parser.js"></script>
+  <script src="../commun/perso-ui.js"></script>
   <script src="reglages.js"></script>
 </body>
 </html>

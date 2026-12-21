@@ -36,6 +36,12 @@ html, body { margin: 0; width: 100%; height: 100%; background: transparent; over
 [data-theme="rflh"] .c-bg .queue, [data-theme="rflh"] .c-bd .queue { border-width: 7px 0 0 7px; }
 [data-theme="rflh"] .bulle .chut { background: var(--accent); color: #fff; border: 4px solid #3e3428; border-radius: 12px; font: 400 26px 'Bagel Fat One', sans-serif; rotate: -4deg; z-index: 2; }
 
+/* ---------- Thème Bulles (comme TalkBox) ---------- */
+[data-theme="bulles"] .bulle .corps { background: rgba(18, 18, 28, .85); color: #fff; border-radius: 36px 36px 36px 10px; border-left: 8px solid var(--accent); font-family: 'Nunito', sans-serif; font-weight: 800; box-shadow: 0 12px 34px rgba(0, 0, 0, .4); }
+[data-theme="bulles"] .c-hd .corps, [data-theme="bulles"] .c-bd .corps { border-radius: 36px 36px 10px 36px; border-left: 0; border-right: 8px solid var(--accent); }
+[data-theme="bulles"] .bulle .queue { display: none; }
+[data-theme="bulles"] .bulle .chut { background: var(--accent); color: #fff; border-radius: 999px; font: 900 22px 'Nunito', sans-serif; padding: 4px 16px; letter-spacing: .04em; z-index: 2; box-shadow: 0 4px 12px rgba(0, 0, 0, .3); }
+
 /* ---------- Thème néon ---------- */
 [data-theme="neon"] .bulle .corps { background: rgba(8,4,20,.92); color: #fff; border: 4px solid var(--accent); border-radius: 24px; font-family: 'Rajdhani', sans-serif; font-weight: 700;
   box-shadow: 0 0 22px var(--accent), inset 0 0 20px color-mix(in srgb, var(--accent) 40%, transparent); }
@@ -61,3 +67,6 @@ html, body { margin: 0; width: 100%; height: 100%; background: transparent; over
 [data-theme="minimal"] .bulle .queue { display: none; }
 [data-theme="minimal"] .bulle .chut { color: #fff; background: var(--accent); border-radius: 999px; font: 800 18px 'Inter', sans-serif; letter-spacing: .08em; padding: 4px 14px; top: -16px; }
 [data-theme="minimal"] .c-bg .chut, [data-theme="minimal"] .c-bd .chut { top: auto; bottom: -16px; }
+
+/* Personnalisation : la petite queue suit la couleur du fond */
+[data-p-fond] .bulle .queue { background: var(--p-fond) !important; }

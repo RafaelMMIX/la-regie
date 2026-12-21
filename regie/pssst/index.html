@@ -209,7 +209,7 @@
     <h1><span>Pssst…</span> abonne-toi.</h1>
     <p class="tagline"><b>Pssst</b> fait surgir tes messages sur ton stream, à des moments au hasard : « Abonne-toi », « Rejoins le Discord », « Laisse un follow »… Tes viewers ne les ratent pas, et toi tu n'as plus à y penser.</p>
     <div class="pills">
-      <span class="pill">Gratuit</span><span class="pill">Sans compte</span><span class="pill">Twitch + YouTube</span><span class="pill">4 thèmes</span>
+      <span class="pill">Gratuit</span><span class="pill">Sans compte</span><span class="pill">Twitch + YouTube</span><span class="pill">5 thèmes</span>
     </div>
   </header>
 
@@ -257,6 +257,7 @@
           <span class="title">Thème</span>
           <div class="themes" role="radiogroup" aria-label="Thème">
             <label class="choice"><input type="radio" name="theme" value="rflh" checked><span><i class="theme-swatch sw-rflh"></i>rflh</span></label>
+            <label class="choice"><input type="radio" name="theme" value="bulles"><span><i class="theme-swatch sw-bulles"></i>Bulles</span></label>
             <label class="choice"><input type="radio" name="theme" value="neon"><span><i class="theme-swatch sw-neon"></i>Néon</span></label>
             <label class="choice"><input type="radio" name="theme" value="retro"><span><i class="theme-swatch sw-retro"></i>Rétro</span></label>
             <label class="choice"><input type="radio" name="theme" value="minimal"><span><i class="theme-swatch sw-minimal"></i>Minimal</span></label>
@@ -287,6 +288,10 @@
           <label class="title" for="taille">Taille</label>
           <div class="range"><input type="range" id="taille" min="50" max="160" step="5" value="100"><output for="taille"></output></div>
         </div>
+      </section>
+      <section class="card">
+        <h2>4. Personnaliser <span style="font-size:12px;font-weight:700;background:#ffd23f;border:2px solid #3e3428;border-radius:999px;padding:0 8px;vertical-align:3px">Option</span></h2>
+        <div id="perso"></div>
       </section>
     </div>
 
@@ -332,6 +337,7 @@
 
   <div id="toast" role="status"></div>
   <script src="../../script.js"></script>
+  <script src="../commun/perso-ui.js"></script>
   <script src="reglages.js"></script>
 </body>
 </html>

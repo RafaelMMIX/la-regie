@@ -16,8 +16,10 @@ Tes écrans de début, de pause et de fin de live : compte à rebours, chrono, c
 | [`reglages.js`](reglages.js) | construit tes 3 liens (début, pause, fin) et l'aperçu |
 | [`ecran.html`](ecran.html) | la page que tu colles dans OBS |
 | [`ecran.js`](ecran.js) | le compte à rebours, le bandeau, le chat (lu en invité, optionnel) |
-| [`ecran.css`](ecran.css) | les 4 thèmes |
+| [`ecran.css`](ecran.css) | les 5 thèmes (dont Bulles) |
 | [`son.js`](son.js) | le petit son quand on clique sur le titre de la page de réglages |
+
+Le panneau **Personnaliser** (police, couleurs, arrondi, bordure, ombre) vient du dossier partagé [`../commun`](../commun).
 
 Tous les réglages sont dans le lien : rien n'est envoyé à rflh.fr.
 
