@@ -10,7 +10,7 @@ const PUBLIES         = __DIR__ . '/streams';     // la liste streams.json et le
 const GARDE           = "<?php exit; ?>\n";        // un fichier appelé directement n'affiche rien
 const JOURS_ATTENTE   = 30;
 const TAILLE_PHOTO    = 160;                      // les photos de profil sont ramenées en 160 × 160
-const OUTILS          = array('talkbox' => 'TalkBox', 'queuebeat' => 'QueueBeat', 'strike-a-pause' => 'Strike a Pause', 'ovation' => 'Ovation', 'pssst' => 'Pssst');
+const OUTILS          = array('talkbox' => 'TalkBox', 'queuebeat' => 'QueueBeat', 'strike-a-pause' => 'Strike a Pause', 'ovation' => 'Ovation', 'pssst' => 'Pssst', 'big-up' => 'Big Up');
 
 function lire_config($fichier) {
     if (!is_file($fichier)) return array();

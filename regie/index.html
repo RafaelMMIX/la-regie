@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La Régie — outils gratuits pour streamers | rflh.fr</title>
-  <meta name="description" content="La Régie : les outils gratuits de rflh.fr pour embellir ton live Twitch dans OBS. TalkBox (chat stylé) et QueueBeat (musique Spotify et song requests).">
+  <meta name="description" content="La Régie : les outils gratuits de rflh.fr pour embellir ton live dans OBS. Chat stylé, musique Spotify, écrans de pause, alertes, messages et partenaires.">
   <link rel="canonical" href="https://www.rflh.fr/regie/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="rflh.fr">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://www.rflh.fr/regie/">
   <meta property="og:title" content="La Régie : outils gratuits pour streamers">
-  <meta property="og:description" content="TalkBox (chat Twitch stylé) et QueueBeat (musique Spotify) : des overlays OBS gratuits, sans compte.">
+  <meta property="og:description" content="TalkBox, QueueBeat, Strike a Pause, Ovation, Pssst et Big Up : 6 overlays OBS gratuits, sans compte.">
   <meta property="og:image" content="https://www.rflh.fr/regie/img/apercu.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -242,6 +242,17 @@
     .mini-bulle small { position: absolute; top: -12px; left: 10px; background: #9147ff; color: #fff; border: 2px solid #3e3428; border-radius: 7px; padding: 0 6px; font: 400 11px 'Bagel Fat One', 'Fredoka', sans-serif; rotate: -4deg; }
     .mb1 { left: 8%; top: 16%; } .mb2 { right: 8%; bottom: 14%; animation-delay: -3s; }
     @keyframes mb { 0% { opacity: 0; transform: scale(.3) rotate(-12deg); } 8%, 42% { opacity: 1; transform: rotate(-2deg); } 50%, 100% { opacity: 0; transform: scale(.7) rotate(6deg); } }
+    /* Source Big Up : carte partenaire + bandeau */
+    .s-bigup { background: radial-gradient(circle at 18% 24%, #ffe9a8 0 7%, transparent 7.5%), linear-gradient(180deg, #1f3b73, #3a6fd0 62%, #2e6b30 62.5%); }
+    .mini-carte { position: absolute; right: 7%; top: 14%; display: flex; align-items: center; gap: 8px; background: #fffaf1; color: #3e3428; border: 3px solid #3e3428; border-radius: 12px; box-shadow: 4px 4px 0 #3e3428; padding: 7px 12px 7px 7px; animation: mc 6s ease-in-out infinite; }
+    .mini-carte i { width: 30px; height: 30px; border-radius: 8px; border: 2px solid #3e3428; background: #ff8a3d; color: #fff; display: grid; place-items: center; font: 400 15px 'Bagel Fat One', sans-serif; font-style: normal; }
+    .mini-carte b { display: block; font: 400 15px/1 'Bagel Fat One', sans-serif; }
+    .mini-carte u { text-decoration: none; font: 700 10px 'Fredoka', sans-serif; background: #ffd23f; border: 1.5px solid #3e3428; border-radius: 5px; padding: 0 4px; }
+    .mini-carte small { position: absolute; top: -10px; right: 8px; background: #9147ff; color: #fff; border: 2px solid #3e3428; border-radius: 6px; padding: 0 5px; font: 400 9px 'Bagel Fat One', sans-serif; rotate: -3deg; }
+    @keyframes mc { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .mini-bande { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: #fffaf1; border-top: 3px solid #3e3428; overflow: hidden; display: flex; align-items: center; }
+    .mini-bande span { display: flex; gap: 22px; white-space: nowrap; font: 600 12px 'Fredoka', sans-serif; color: #3e3428; animation: mbd 9s linear infinite; padding-left: 10px; }
+    @keyframes mbd { to { transform: translateX(-50%); } }
     /* Source « bientôt » : mire */
     .s-mire { background: linear-gradient(90deg, #c0c0c0 0 14.28%, #c0c000 0 28.57%, #00c0c0 0 42.85%, #00c000 0 57.14%, #c000c0 0 71.42%, #c00000 0 85.71%, #0000c0 0); }
     .s-mire::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: linear-gradient(90deg, #0000c0 0 14.28%, #111 0 28.57%, #c000c0 0 42.85%, #111 0 57.14%, #00c0c0 0 71.42%, #111 0 85.71%, #c0c0c0 0); }
@@ -318,7 +329,7 @@
     .fan-nom { font-weight: 600; font-size: 15px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .fan-outils { display: flex; gap: 4px; }
     .fan-outils i { width: 9px; height: 9px; border-radius: 50%; }
-    .o-talkbox { background: #b48cff; } .o-queuebeat { background: #1db954; } .o-strike-a-pause { background: var(--jaune); } .o-ovation { background: #ff5fa2; } .o-pssst { background: #3da5ff; }
+    .o-talkbox { background: #b48cff; } .o-queuebeat { background: #1db954; } .o-strike-a-pause { background: var(--jaune); } .o-ovation { background: #ff5fa2; } .o-pssst { background: #3da5ff; } .o-big-up { background: #ff8a3d; }
     .fan.vide { opacity: .45; }
     .fan.vide .fan-photo { background: transparent; border-style: dashed; color: #f5ead9; box-shadow: none; }
     .fans-legende { margin: 12px 4px 0; font-size: 14px; opacity: .75; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
@@ -497,7 +508,7 @@
       </div>
     </section>
 
-    <div class="section-title"><h2>Les sources</h2><code>MULTIVIEW · 5 ENTRÉES</code></div>
+    <div class="section-title"><h2>Les sources</h2><code>MULTIVIEW · 6 ENTRÉES</code></div>
     <div class="multiview">
       <a class="source" href="talkbox/">
         <div class="monitor">
@@ -629,9 +640,31 @@
           <span class="take">PRENDRE L'ANTENNE →</span>
         </div>
       </a>
+      <a class="source" href="big-up/">
+        <div class="monitor">
+          <div class="mon-head"><span class="tally">CAM 6 · BIG UP</span><span>PARTENAIRES</span></div>
+          <div class="glass">
+            <div class="content s-bigup" aria-hidden="true">
+              <div class="mini-carte"><small>Partenaire</small><i>P</i><span><b>Pixel Shop</b><u>CODE PIXEL10</u></span></div>
+              <div class="mini-bande"><span>✦ Pixel Shop · code PIXEL10 ✦ Le Repaire · discord.gg/repaire ✦ Luna_Gaming ✦ Pixel Shop · code PIXEL10 ✦ Le Repaire · discord.gg/repaire ✦ Luna_Gaming</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <h3>Big Up <span class="tag">Nouveau</span></h3>
+          <p class="plateformes"><span class="pf pf-twitch">Twitch</span><span class="pf pf-youtube">YouTube</span></p>
+          <p>Tes partenaires et sponsors sur ton live.</p>
+          <ul class="feats">
+            <li>Logo, petite phrase, code promo et lien</li>
+            <li>Carte qui tourne, bandeau, de temps en temps ou !partenaires</li>
+            <li>5 thèmes, tout se personnalise</li>
+          </ul>
+          <span class="take">PRENDRE L'ANTENNE →</span>
+        </div>
+      </a>
     </div>
 
-    <p class="note-yt"><span class="pf pf-youtube">YouTube</span><span>Tu streames sur YouTube ? <b>Strike a Pause</b> et <b>Pssst</b> marchent déjà pour toi. TalkBox, QueueBeat et Ovation sont pour Twitch, pas encore disponibles sur YouTube.</span></p>
+    <p class="note-yt"><span class="pf pf-youtube">YouTube</span><span>Tu streames sur YouTube ? <b>Strike a Pause</b>, <b>Pssst</b> et <b>Big Up</b> marchent déjà pour toi. TalkBox, QueueBeat et Ovation sont pour Twitch, pas encore disponibles sur YouTube.</span></p>
 
     <section class="fans" aria-labelledby="fans-titre">
       <div class="fans-tete">
@@ -643,7 +676,7 @@
         <div class="crawl-vue"><div class="crawl-piste" id="piste"></div></div>
       </div>
       <p class="fans-legende" id="fans-legende">
-        <span><i class="o-talkbox"></i>TalkBox</span><span><i class="o-queuebeat"></i>QueueBeat</span><span><i class="o-strike-a-pause"></i>Strike a Pause</span><span><i class="o-ovation"></i>Ovation</span><span><i class="o-pssst"></i>Pssst</span>
+        <span><i class="o-talkbox"></i>TalkBox</span><span><i class="o-queuebeat"></i>QueueBeat</span><span><i class="o-strike-a-pause"></i>Strike a Pause</span><span><i class="o-ovation"></i>Ovation</span><span><i class="o-pssst"></i>Pssst</span><span><i class="o-big-up"></i>Big Up</span>
       </p>
     </section>
 
@@ -662,6 +695,7 @@
           <label class="c"><input type="checkbox" name="outils[]" value="strike-a-pause"> Strike a Pause</label>
           <label class="c"><input type="checkbox" name="outils[]" value="ovation"> Ovation</label>
           <label class="c"><input type="checkbox" name="outils[]" value="pssst"> Pssst</label>
+          <label class="c"><input type="checkbox" name="outils[]" value="big-up"> Big Up</label>
         </fieldset>
         <label class="c"><input type="checkbox" name="regles" value="oui" required> J'utilise vraiment ces outils sur mes lives</label>
         <div class="piege" aria-hidden="true"><label>Ne pas remplir <input name="site_web" tabindex="-1" autocomplete="off"></label></div>
@@ -707,7 +741,7 @@
         </details>
         <details>
           <summary>Et si je stream sur YouTube ?</summary>
-          <p>Strike a Pause marche déjà pour toi (décoche juste la case du chat), et Pssst aussi. TalkBox, QueueBeat et Ovation sont faits pour Twitch et ne sont pas encore disponibles sur YouTube.</p>
+          <p>Strike a Pause marche déjà pour toi (décoche juste la case du chat), et Pssst et Big Up aussi. TalkBox, QueueBeat et Ovation sont faits pour Twitch et ne sont pas encore disponibles sur YouTube.</p>
         </details>
         <details>
           <summary>Qu'est-ce que vous enregistrez sur moi ?</summary>
@@ -802,7 +836,7 @@
         const piste = document.getElementById('piste');
         const COULEURS = ['#9147ff', '#ff5fa2', '#3da5ff', '#2ecc71', '#ff7a00', '#e8553d'];
         const couleur = (t) => { let h = 0; for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return COULEURS[h % COULEURS.length]; };
-        const OUTILS = ['talkbox', 'queuebeat', 'strike-a-pause', 'ovation', 'pssst'];
+        const OUTILS = ['talkbox', 'queuebeat', 'strike-a-pause', 'ovation', 'pssst', 'big-up'];
 
         function carte(s) {
           const vide = !s;

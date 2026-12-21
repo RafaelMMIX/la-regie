@@ -22,6 +22,7 @@
 <a href="regie/strike-a-pause"><img src="docs/outil-strike-a-pause.png" alt="Strike a Pause : écrans de début, de pause et de fin" width="100%"></a>
 <a href="regie/ovation"><img src="docs/outil-ovation.png" alt="Ovation : des alertes pour chaque soutien" width="100%"></a>
 <a href="regie/pssst"><img src="docs/outil-pssst.png" alt="Pssst : des messages qui surgissent au hasard" width="100%"></a>
+<a href="regie/big-up"><img src="docs/outil-big-up.png" alt="Big Up : tes partenaires sur ton live" width="100%"></a>
 
 <div align="center">
 
@@ -30,7 +31,7 @@
 </div>
 
 > [!TIP]
-> **Tu streames sur YouTube ?** Strike a Pause et Pssst marchent déjà pour toi.
+> **Tu streames sur YouTube ?** Strike a Pause, Pssst et Big Up marchent déjà pour toi.
 
 <br>
 
@@ -66,15 +67,15 @@ Le code est public pour que tu puisses vérifier toi-même. Ce sont de **simples
 
 | Site | Pourquoi | Outils |
 |---|---|---|
-| `irc-ws.chat.twitch.tv` | lire le chat, en invité | TalkBox, Strike a Pause, Ovation |
+| `irc-ws.chat.twitch.tv` | lire le chat, en invité | TalkBox, Strike a Pause, Ovation, Big Up (commande, si tu l'actives) |
 | `static-cdn.jtvnw.net` | emotes et badges Twitch | TalkBox, Strike a Pause |
 | `betterttv.net`, `7tv.io`, `frankerfacez.com` | emotes BTTV, 7TV, FFZ | TalkBox |
-| `decapi.me` | photo de profil dans les alertes (désactivable) | Ovation |
+| `decapi.me` | photo de profil Twitch (alertes, partenaires sans logo) | Ovation, Big Up |
 | `id.twitch.tv`, `api.twitch.tv`, `eventsub.wss.twitch.tv` | seulement si tu connectes Twitch | Ovation, QueueBeat |
 | `accounts.spotify.com`, `api.spotify.com` | lire ta musique | QueueBeat |
 | `fonts.googleapis.com` | les polices | tous |
 
-Pssst ne contacte **aucun** site à part les polices.
+Pssst ne contacte **aucun** site à part les polices. Big Up charge en plus les logos que **tu** as choisis.
 </details>
 
 <br>
@@ -102,7 +103,7 @@ Oui, avec tout logiciel qui a une source « Navigateur » (ou « Browser Source 
 <details>
 <summary><b>Et sur YouTube ?</b></summary>
 <br>
-Strike a Pause (sans la case du chat) et Pssst marchent déjà. TalkBox, QueueBeat et Ovation sont pour Twitch.
+Strike a Pause (sans la case du chat), Pssst et Big Up marchent déjà. TalkBox, QueueBeat et Ovation sont pour Twitch.
 </details>
 
 <details>
@@ -145,6 +146,7 @@ Un outil qui bug, un réglage introuvable, une idée ou juste un petit mot : **e
 | [`regie/strike-a-pause`](regie/strike-a-pause) | ☕ Strike a Pause |
 | [`regie/ovation`](regie/ovation) | 👏 Ovation |
 | [`regie/pssst`](regie/pssst) | 🤫 Pssst |
+| [`regie/big-up`](regie/big-up) | 🙌 Big Up |
 | [`regie/commun`](regie/commun) | 🎨 la personnalisation, partagée par tous les outils |
 | [`regie/ils-lutilisent`](regie/ils-lutilisent) | 📺 le bandeau « Ils utilisent La Régie » (PHP) |
 | [`regie/index.html`](regie/index.html) | 🎛️ la page de La Régie |
