@@ -128,9 +128,6 @@ h1 { font-size: 150px; line-height: 1; max-width: 100%; overflow-wrap: anywhere;
 
 /* ================= Thème Bulles (comme TalkBox) ================= */
 [data-theme="bulles"] #scene { background: radial-gradient(ellipse at 50% -10%, #2d2850, #12121c 72%); color: #fff; font-family: 'Nunito', sans-serif; font-weight: 800; }
-[data-theme="bulles"] .bul { position: absolute; bottom: -200px; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--c) 55%, transparent);
-  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .28), color-mix(in srgb, var(--c) 14%, transparent) 60%); animation: monte var(--duree) linear infinite; animation-delay: var(--retard); }
-@keyframes monte { 0% { transform: translate(0, 0); opacity: 0; } 8% { opacity: .9; } 50% { transform: translate(30px, -650px); } 92% { opacity: .9; } 100% { transform: translate(-20px, -1350px); opacity: 0; } }
 [data-theme="bulles"] h1 { font-weight: 900; font-size: 150px; line-height: 1; letter-spacing: -.01em; }
 [data-theme="bulles"].avec-chat h1 { font-size: 112px; }
 [data-theme="bulles"] .surtitre { color: var(--accent); filter: brightness(1.4); font-weight: 900; }

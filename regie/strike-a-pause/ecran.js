@@ -90,17 +90,7 @@
   } else if (cfg.theme === 'neon') {
     deco.innerHTML = '<div class="soleil"></div><div class="grille"></div>';
   } else if (cfg.theme === 'bulles') {
-    // Des bulles qui remontent doucement
-    for (let n = 0; n < 16; n++) {
-      const i = document.createElement('i');
-      const t = 40 + ((n * 53) % 130);
-      i.className = 'bul';
-      i.style.cssText = `left:${(n * 127) % 1880}px;width:${t}px;height:${t}px`;
-      i.style.setProperty('--duree', (11 + (n % 5) * 3) + 's');
-      i.style.setProperty('--retard', (-n * 2.3) + 's');
-      i.style.setProperty('--c', couleurs[n % couleurs.length]);
-      deco.appendChild(i);
-    }
+    deco.innerHTML = '';
   } else if (cfg.theme === 'retro') {
     deco.innerHTML = '<div class="cadre"></div>';
   } else {

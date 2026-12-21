@@ -269,6 +269,16 @@
     .faq-liste details[open] summary::after { rotate: 45deg; background: var(--violet); }
     .faq-liste summary:focus-visible { outline: 3px dashed var(--violet); outline-offset: -6px; }
     .faq-liste p { margin: 0; padding: 0 18px 16px; font-size: 16px; line-height: 1.5; }
+    /* ---------- Contact ---------- */
+    .aide { margin-top: 50px; background: var(--card); border: 3px solid var(--ink); border-radius: 22px; box-shadow: 7px 7px 0 var(--violet); padding: 26px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
+    .aide-texte { flex: 1 1 320px; }
+    .aide h2 { margin: 0 0 6px; font-size: 28px; }
+    .aide p { margin: 0; font-size: 17px; line-height: 1.5; }
+    .aide-boutons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .aide-boutons a { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); font-weight: 700; font-size: 17px; text-decoration: none; color: var(--ink); background: var(--jaune); transition: transform .15s, box-shadow .15s; }
+    .aide-boutons a.discord { background: #5865f2; color: #fff; }
+    .aide-boutons a:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .aide-boutons a:focus-visible { outline: 3px dashed var(--violet); outline-offset: 3px; }
 
     /* ---------- Bandeau « Ils utilisent La Régie » ---------- */
     .fans { margin-top: 50px; }
@@ -713,11 +723,27 @@
         </details>
       </div>
     </section>
+
+    <section class="aide" id="aide" aria-labelledby="aide-titre">
+      <div class="aide-texte">
+        <h2 id="aide-titre">Une question, un souci, une idée ?</h2>
+        <p>Un outil qui bug, un réglage que tu ne trouves pas, une idée d'outil ou juste un petit mot : envoie-moi un mail ou rejoins le Discord, je te réponds dès que je peux.</p>
+      </div>
+      <div class="aide-boutons">
+        <a id="aide-mail" href="/contact.html">✉️ <span>M'écrire un mail</span></a>
+        <a class="discord" href="https://discord.gg/Qcf6BAZJ5z" target="_blank" rel="noopener">💬 Rejoindre le Discord</a>
+      </div>
+    </section>
   </div>
 
   <footer>La Régie, par <a href="/">rflh.fr</a> · <a href="https://twitch.tv/rflhz">twitch.tv/rflhz</a> · Pas affilié à Twitch ni à Spotify.</footer>
   <div id="toast" role="status"></div>
   <script src="../script.js"></script>
+  <script>
+    // Adresse mail assemblée ici pour éviter les robots spammeurs
+    (function () { var a = document.getElementById('aide-mail'); if (!a) return; var m = ['contact', 'rflh.fr'].join('@');
+      a.href = 'mailto:' + m + '?subject=' + encodeURIComponent('La Régie : '); a.title = m; })();
+  </script>
   <script>
     (function () {
       'use strict';

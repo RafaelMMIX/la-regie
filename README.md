@@ -9,7 +9,7 @@
 [![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://www.twitch.tv/rflhz)
 [![Sans compte](https://img.shields.io/badge/sans-compte-ffd23f?style=for-the-badge)](#-rien-de-caché)
 
-### [🎛️ Ouvrir La Régie](https://www.rflh.fr/regie/) · [❓ FAQ](#-faq) · [💬 Discord](https://discord.gg/Qcf6BAZJ5z)
+### [🎛️ Ouvrir La Régie](https://www.rflh.fr/regie/) · [❓ FAQ](#-faq) · [💬 Discord](https://discord.gg/Qcf6BAZJ5z) · [💌 Contact](#-une-question-un-souci-)
 
 </div>
 
@@ -122,6 +122,17 @@ Oui ! Clique sur <b>« + Ajoute ta chaîne »</b> sur <a href="https://www.rflh.
 <br>
 Ouvre une <a href="../../issues">issue</a> ou viens sur le <a href="https://discord.gg/Qcf6BAZJ5z">Discord rflh.fr</a>. Les idées des streamers décident des prochains outils.
 </details>
+
+<br>
+
+## 💌 Une question, un souci ?
+
+Un outil qui bug, un réglage introuvable, une idée ou juste un petit mot : **envoie-moi un mail** à `contact (arobase) rflh.fr` ou **rejoins le Discord**, je te réponds dès que je peux.
+
+<p align="center">
+  <a href="https://discord.gg/Qcf6BAZJ5z"><img alt="Rejoindre le Discord" src="https://img.shields.io/badge/Rejoindre_le_Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
+  <a href="https://www.rflh.fr/contact.html"><img alt="M'écrire un mail" src="https://img.shields.io/badge/M'écrire_un_mail-FFD23F?style=for-the-badge&logo=maildotru&logoColor=black"></a>
+</p>
 
 <br>
 
