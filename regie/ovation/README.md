@@ -1,6 +1,6 @@
-# 👏 Ovation
+<img src="../../docs/outil-ovation.png" alt="👏 Ovation" width="100%">
 
-<img src="../../docs/ovation.png" alt="👏 Ovation" width="320" align="right">
+# 👏 Ovation
 
 Une alerte animée à chaque soutien : subs, resubs, subs offerts, bits, raids. En option, avec la connexion Twitch : follows et points de chaîne.
 

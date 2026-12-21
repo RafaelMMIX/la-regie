@@ -1,6 +1,6 @@
-# 💬 TalkBox
+<img src="../../docs/outil-talkbox.png" alt="💬 TalkBox" width="100%">
 
-<img src="../../docs/talkbox.png" alt="💬 TalkBox" width="320" align="right">
+# 💬 TalkBox
 
 Ton chat Twitch affiché en stylé sur ton stream. 5 thèmes, emotes Twitch, BTTV, 7TV et FFZ, et il suit la modération de ton chat (messages supprimés, bans).
 

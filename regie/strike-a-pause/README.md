@@ -1,6 +1,6 @@
-# ☕ Strike a Pause
+<img src="../../docs/outil-strike-a-pause.png" alt="☕ Strike a Pause" width="100%">
 
-<img src="../../docs/strike-a-pause.png" alt="☕ Strike a Pause" width="320" align="right">
+# ☕ Strike a Pause
 
 Tes écrans de début, de pause et de fin de live : compte à rebours, chrono, confettis, bandeau de messages, tes liens, et même ton chat en direct.
 

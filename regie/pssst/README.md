@@ -1,6 +1,6 @@
-# 🤫 Pssst
+<img src="../../docs/outil-pssst.png" alt="🤫 Pssst" width="100%">
 
-<img src="../../docs/pssst.png" alt="🤫 Pssst" width="320" align="right">
+# 🤫 Pssst
 
 Tes messages (« Abonne-toi », « Rejoins le Discord »…) qui surgissent au hasard pendant ton live, dans un coin de l'écran.
 
