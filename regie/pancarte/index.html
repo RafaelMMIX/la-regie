@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pancarte — panneaux Twitch gratuits (À propos, Discord, Règles…) | La Régie · rflh.fr</title>
+  <meta name="description" content="Crée gratuitement les panneaux de ta page Twitch (À propos, Discord, Règles, Planning…) en 5 thèmes, et télécharge-les tous d'un coup. Sans compte.">
+  <link rel="canonical" href="https://www.rflh.fr/regie/pancarte/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="rflh.fr">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://www.rflh.fr/regie/pancarte/">
+  <meta property="og:title" content="Pancarte : tes panneaux Twitch en un clic">
+  <meta property="og:description" content="Les panneaux À propos, Discord, Règles… de ta chaîne, dans le style de La Régie. Gratuit.">
+  <meta property="og:image" content="https://www.rflh.fr/regie/img/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#2a211a">
+  <link rel="icon" href="../img/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Patrick+Hand&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@800;900&family=Rajdhani:wght@600;700&family=Press+Start+2P&family=Inter:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../../style.css">
+  <script>try{if(sessionStorage.getItem('rflh-transition'))document.documentElement.classList.add('arrivee')}catch(e){}</script>
+  <style>
+    :root {
+      --bg: #f5ead9; --ink: #3e3428; --card: #fffaf1;
+      --violet: #9147ff; --rose: #ff5fa2; --jaune: #ffd23f; --vert: #2ecc71; --bleu: #3da5ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: 'Fredoka', system-ui, sans-serif; font-size: 16px;
+      background-image: radial-gradient(rgba(62, 52, 40, .09) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    a { color: inherit; }
+    .back { font-weight: 600; text-decoration: none; opacity: .7; }
+    .back:hover { opacity: 1; }
+    h1 { font-size: clamp(42px, 7vw, 72px); margin: 8px 0 0; line-height: 1; letter-spacing: -.02em; }
+    h1 span { display: inline-block; background: var(--violet); color: #fff; padding: 0 .25em; border-radius: 14px; rotate: -2deg; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+    .tagline { font-size: 20px; margin: 18px 0 0; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill { background: var(--card); border: 2px solid var(--ink); border-radius: 999px; padding: 3px 12px; font-weight: 600; font-size: 14px; }
+    .pill:nth-child(2) { background: var(--jaune); } .pill:nth-child(3) { background: #ffd0e5; } .pill:nth-child(4) { background: #c9f2da; }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: minmax(320px, 430px) 1fr; gap: 24px; align-items: start; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } .preview-col { position: static !important; } }
+
+    .card { background: var(--card); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); padding: 20px; }
+    .card + .card { margin-top: 22px; }
+    h2 { margin: 0 0 14px; font-size: 22px; }
+    .field { margin-bottom: 18px; }
+    .field:last-child { margin-bottom: 0; }
+    label.title { display: block; font-weight: 600; margin-bottom: 6px; }
+    .hint { font-size: 13px; opacity: .7; margin-top: 4px; }
+    input[type=text] {
+      width: 100%; font: inherit; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink);
+    }
+    input[type=text]:focus { outline: 3px solid var(--violet); outline-offset: 1px; }
+    .chan { display: flex; align-items: center; border: 2px solid var(--ink); border-radius: 10px; background: #fff; overflow: hidden; }
+    .chan span { padding: 0 2px 0 12px; opacity: .55; white-space: nowrap; }
+    .chan input { border: 0; padding-left: 2px; }
+    .chan input:focus { outline: none; }
+    .chan:focus-within { outline: 3px solid var(--violet); outline-offset: 1px; }
+
+    .themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+    .choice input { position: absolute; opacity: 0; pointer-events: none; }
+    .choice > span {
+      display: block; border: 2px solid var(--ink); border-radius: 12px; padding: 8px 10px; cursor: pointer; background: #fff; font-weight: 600; text-align: center;
+      transition: transform .12s, box-shadow .12s;
+    }
+    .choice:hover > span { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+    .choice input:checked + span { background: var(--ink); color: var(--bg); box-shadow: 3px 3px 0 var(--violet); }
+    .choice input:focus-visible + span { outline: 3px solid var(--violet); outline-offset: 2px; }
+    .theme-swatch { display: block; height: 26px; border-radius: 7px; margin-bottom: 6px; border: 2px solid var(--ink); }
+    .sw-bulles { background: linear-gradient(90deg, #4d7cff 0 6px, #12121c 6px); }
+    .sw-neon { background: #06040f; box-shadow: inset 0 0 0 2px var(--violet), inset 0 0 10px var(--violet); }
+    .sw-retro { background: #0d170d; box-shadow: inset 0 0 0 3px #a6ffa6; }
+    .sw-rflh { background: #f5ead9; box-shadow: inset -5px -5px 0 var(--violet); }
+    .sw-minimal { background: linear-gradient(135deg, #5b6c88, #a7b5c9); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .row .choice > span { padding: 6px 12px; }
+
+    .range { display: flex; align-items: center; gap: 12px; }
+    .range input { flex: 1; accent-color: var(--violet); }
+    .range output { min-width: 64px; text-align: right; font-weight: 600; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    input[type=color] { width: 54px; height: 38px; border: 2px solid var(--ink); border-radius: 10px; padding: 2px; background: #fff; cursor: pointer; }
+    .color-row { display: flex; align-items: center; gap: 10px; }
+    .checks { display: grid; gap: 8px; }
+    .check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+    .check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--violet); flex-shrink: 0; }
+    .check small { display: block; opacity: .65; font-size: 13px; }
+
+    .preview-col { position: sticky; top: 16px; }
+    .stage {
+      position: relative; aspect-ratio: 16 / 9; border: 3px solid var(--ink); border-radius: 16px; overflow: hidden;
+      background:
+        radial-gradient(circle at 78% 30%, #ffe9a8 0 6%, transparent 7%),
+        linear-gradient(180deg, #3a7bd5 0%, #8ec5fc 55%, transparent 55%),
+        linear-gradient(170deg, transparent 54%, #3b8d3e 54.5%, #2e6b30 100%);
+      background-color: #2e6b30;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .stage::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: repeating-linear-gradient(90deg, #555 0 60px, #666 60px 120px); }
+    .stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 10%; height: 3%; background: repeating-linear-gradient(90deg, #fff 0 40px, transparent 40px 80px); }
+    .stage .car { position: absolute; bottom: 12%; left: 52%; width: 15%; aspect-ratio: 2 / 1; background: #e5484d; border-radius: 40% 50% 12% 12%; border: 3px solid #222; z-index: 1; }
+    .stage .car::before, .stage .car::after { content: ''; position: absolute; bottom: -22%; width: 26%; aspect-ratio: 1; background: #222; border-radius: 50%; }
+    .stage .car::before { left: 12%; } .stage .car::after { right: 12%; }
+    /* L'overlay est rendu en 400×600 comme dans OBS, puis réduit à l'échelle d'un écran 1920×1080. */
+    .stage iframe { position: absolute; bottom: 4%; left: 1.5%; width: 400px; height: 600px; border: 0; z-index: 2; transform-origin: bottom left; transform: scale(var(--k, .35)); }
+    .stage.right iframe { left: auto; right: 1.5%; transform-origin: bottom right; }
+    .stage .tag { position: absolute; top: 10px; right: 10px; z-index: 3; background: #e91916; color: #fff; font-weight: 700; font-size: 13px; padding: 2px 8px; border-radius: 6px; }
+    .stage.right .tag { right: auto; left: 10px; }
+    .mode { display: flex; gap: 8px; margin: 16px 0 0; flex-wrap: wrap; align-items: center; }
+    .mode .hint { margin: 0; }
+
+    .url-box { display: flex; gap: 8px; }
+    .url-box input { font-family: ui-monospace, monospace; font-size: 13px; }
+    .btn {
+      font: inherit; font-weight: 700; border: 3px solid var(--ink); border-radius: 12px; padding: 10px 18px; cursor: pointer;
+      background: var(--jaune); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); white-space: nowrap; text-decoration: none; display: inline-block;
+      transition: transform .1s, box-shadow .1s;
+    }
+    .btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+    .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn.ghost { background: #fff; }
+    .btn.done { background: var(--vert); }
+    .actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .warn { background: #ffe3e3; border: 2px solid #e5484d; border-radius: 10px; padding: 8px 12px; margin-top: 10px; font-size: 14px; }
+
+    ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 12px; }
+    ol.steps li { counter-increment: s; display: flex; gap: 12px; align-items: flex-start; }
+    ol.steps li::before { content: counter(s); flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--violet); color: #fff; font-weight: 700; display: grid; place-items: center; border: 2px solid var(--ink); }
+    kbd { background: #fff; border: 2px solid var(--ink); border-bottom-width: 3px; border-radius: 6px; padding: 0 6px; font-family: inherit; font-weight: 600; font-size: 14px; }
+    footer { text-align: center; padding: 30px 20px 50px; opacity: .75; }
+    /* ---------- Avec le menu du site ---------- */
+    .entete { font: 1.3rem/1.4 var(--police-texte); }
+    html.arrivee::before { background: #1b1510; }
+    header.page-head { max-width: 1200px; margin: 0 auto; padding: 12px 20px 8px; }
+    footer { font: 1.1rem var(--police-texte); }
+    .sw-rflh { background: #fffaf1; box-shadow: inset 0 0 0 3px var(--ink), inset -6px -6px 0 var(--violet); }
+    .themes { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+    .stage iframe { left: 0; top: 0; bottom: auto; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    .tests { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; align-items: center; }
+    .btn.mini { padding: 5px 10px; font-size: 14px; border-width: 2px; box-shadow: 3px 3px 0 var(--ink); background: #fff; }
+    .panneaux { display: grid; gap: 8px; }
+    .pan { display: grid; grid-template-columns: auto 52px minmax(0, 1fr) auto; gap: 8px; align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 7px 10px; }
+    .pan.off { background: transparent; border-style: dashed; opacity: .7; }
+    .pan input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--violet); margin: 0; }
+    .pan input[type=text] { padding: 6px 8px; font-size: 15px; border-radius: 8px; }
+    .pan .emo { text-align: center; font-size: 18px; padding: 4px 2px; }
+    .pan button { font: inherit; font-size: 14px; width: 30px; height: 30px; border: 2px solid var(--ink); border-radius: 8px; background: var(--bg); cursor: pointer; padding: 0; }
+    .pan button:hover { background: var(--jaune); }
+    .pan .vide { width: 20px; }
+    .apercus { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; padding: 14px; border: 3px solid var(--ink); border-radius: 16px; background: #18181b; box-shadow: 6px 6px 0 var(--ink); max-height: 620px; overflow: auto; }
+    .apercus canvas { width: 100%; height: auto; display: block; cursor: pointer; transition: transform .12s; border-radius: 4px; }
+    .apercus canvas:hover { transform: scale(1.03); }
+    .apercus canvas:focus-visible { outline: 3px solid var(--jaune); outline-offset: 3px; }
+    .apercus .rien { color: #bbb; text-align: center; padding: 30px 10px; grid-column: 1 / -1; }
+    .compte { font-size: 14px; font-weight: 600; opacity: .6; }
+    .two > div, main > div { min-width: 0; }
+  </style>
+</head>
+<body>
+<header class="entete">
+  <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+  <nav id="menu" aria-label="Pages du site">
+    <div class="eclats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <ul class="menu">
+      <li style="--i:0"><a class="menu-lien" href="../../index.html">Accueil</a></li>
+      <li class="groupe" style="--i:1">
+        <button type="button" class="menu-lien groupe-titre" aria-expanded="false" aria-controls="sous-moi">Moi</button>
+        <ul class="sous-menu" id="sous-moi">
+          <li><a class="rouge" href="../../moi.html"><b>Qui je suis</b><small>Mes compétences et mon point faible</small></a></li>
+          <li><a class="bleu" href="../../entourage.html"><b>Mon entourage</b><small>Ceux qui m'aident</small></a></li>
+          <li><a class="jaune" href="../../jeux.html"><b>Salle de jeux</b><small>Mes jeux et un Snake</small></a></li>
+          <li><a class="vert" href="../../moi.html#partenaires"><b>Mes partenaires</b><small>Mon code Instant Gaming</small></a></li>
+        </ul>
+      </li>
+      <li class="groupe" style="--i:2">
+        <button type="button" class="menu-lien groupe-titre" aria-expanded="false" aria-controls="sous-creations">Créations</button>
+        <ul class="sous-menu" id="sous-creations">
+          <li><a class="vert" href="../../projets.html"><b>Projets</b><small>NSI Hub et la suite</small></a></li>
+          <li><a class="rouge" href="../../roblox.html"><b>Jeux Roblox</b><small>CUT THE WORLD en création</small></a></li>
+          <li><a class="jaune" href="../../studio.html"><b>rflh Studio</b><small>Mon studio de jeux Roblox</small></a></li>
+          <li><a class="bleu" href="../../musee.html"><b>Musée des idées</b><small>Mes idées et mes anciens projets</small></a></li>
+        </ul>
+      </li>
+      <li class="groupe" style="--i:3">
+        <button type="button" class="menu-lien groupe-titre" aria-expanded="false" aria-controls="sous-communaute">Communauté</button>
+        <ul class="sous-menu" id="sous-communaute">
+          <li><a class="bleu" href="../../discord.html"><b>Serveur Discord</b><small>Rejoins rflh.fr</small></a></li>
+          <li><a class="rouge" href="../../discord/confession.html"><b>Le confessionnal</b><small>Confie-toi, anonymement</small></a></li>
+          <li><a class="jaune" href="../../livre/index.html"><b>Livre d'or</b><small>Laisse ta page</small></a></li>
+          <li><a class="bleu" href="../../extension/index.html"><b>L'extension</b><small>Les notifs du site</small></a></li>
+          <li><a class="vert" href="../../membres/index.html"><b>Les membres</b><small>Les profils de la commu</small></a></li>
+          <li><a class="vert" href="https://www.twitch.tv/rflhz" target="_blank" rel="noopener"><b>Twitch</b><small>Mes lives</small></a></li>
+          <li><a class="jaune" href="https://x.com/rflhnz" target="_blank" rel="noopener"><b>X</b><small>@rflhnz</small></a></li>
+        </ul>
+      </li>
+      <li class="groupe" style="--i:4">
+        <button type="button" class="menu-lien groupe-titre" aria-expanded="false" aria-controls="sous-autre">Autre</button>
+        <ul class="sous-menu" id="sous-autre">
+          <li><a class="jaune" href="../../raclette.html"><b>Compteur à raclette</b><small>Mon score de décembre</small></a></li>
+          <li><a class="rouge" href="../../calendrier.html"><b>Calendrier de l'Avent</b><small>Une case par jour</small></a></li>
+          <li><a class="bleu" href="../../colis.html"><b>Où est mon tél ?</b><small>Le chrono du colis perdu</small></a></li>
+        </ul>
+      </li>
+      <li style="--i:5"><a class="menu-lien menu-pro" href="../../creation/index.html">Ton site</a></li>
+      <li style="--i:6"><a class="menu-lien" href="/regie/" aria-current="true">La Régie</a></li>
+      <li style="--i:7"><a class="menu-lien" href="../../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+  <header class="page-head">
+    <a class="back" href="../">← La Régie</a>
+    <h1><span>Pancarte</span> pour ta chaîne.</h1>
+    <p class="tagline"><b>Pancarte</b> crée les panneaux de ta page Twitch (« À propos », « Discord », « Règles »…) dans le style de La Régie. Tu choisis, tu télécharges tout d'un coup, tu les ajoutes sous ta vidéo.</p>
+    <div class="pills">
+      <span class="pill">Gratuit</span><span class="pill">Sans compte</span><span class="pill">Twitch</span><span class="pill">5 thèmes</span>
+    </div>
+  </header>
+
+  <main>
+    <div>
+      <section class="card">
+        <h2>1. Tes panneaux</h2>
+        <div class="field">
+          <span class="title">Les classiques</span>
+          <div class="panneaux" id="classiques"></div>
+          <div class="hint">Coche ceux que tu veux. Tu peux changer le texte et l'emoji.</div>
+        </div>
+        <div class="field">
+          <span class="title">Tes panneaux à toi</span>
+          <div class="panneaux" id="perso-liste"></div>
+          <button type="button" class="btn ghost" id="ajouter" style="width:100%;margin-top:10px">+ Ajouter un panneau</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Le style</h2>
+        <div class="field">
+          <span class="title">Thème</span>
+          <div class="themes" role="radiogroup" aria-label="Thème">
+            <label class="choice"><input type="radio" name="theme" value="rflh" checked><span><i class="theme-swatch sw-rflh"></i>rflh</span></label>
+            <label class="choice"><input type="radio" name="theme" value="bulles"><span><i class="theme-swatch sw-bulles"></i>Bulles</span></label>
+            <label class="choice"><input type="radio" name="theme" value="neon"><span><i class="theme-swatch sw-neon"></i>Néon</span></label>
+            <label class="choice"><input type="radio" name="theme" value="retro"><span><i class="theme-swatch sw-retro"></i>Rétro</span></label>
+            <label class="choice"><input type="radio" name="theme" value="minimal"><span><i class="theme-swatch sw-minimal"></i>Minimal</span></label>
+          </div>
+        </div>
+        <div class="field two">
+          <div>
+            <label class="title" for="accent">Couleur d'accent</label>
+            <div class="color-row"><input type="color" id="accent" value="#9147ff"></div>
+          </div>
+          <div class="checks" style="align-self:end">
+            <label class="check"><input type="checkbox" id="varie"><span>Une couleur par panneau</span></label>
+          </div>
+        </div>
+        <div class="field checks">
+          <label class="check"><input type="checkbox" id="avec-emoji" checked><span>Montrer l'emoji</span></label>
+        </div>
+      </section>
+    </div>
+
+    <div class="preview-col">
+      <section class="card">
+        <h2>Tes panneaux <small class="compte" id="compte"></small></h2>
+        <div class="apercus" id="apercus"></div>
+        <div class="actions">
+          <button class="btn" id="zip" type="button">⬇ Tout télécharger (.zip)</button>
+        </div>
+        <p class="hint" style="margin-top:10px">Clique sur un panneau pour le télécharger seul. Les images font 640 × 200 : Twitch les affiche en 320 de large, bien nettes.</p>
+      </section>
+
+      <section class="card">
+        <h2>Les mettre sur Twitch</h2>
+        <ol class="steps">
+          <li><span>Va sur ta chaîne Twitch, onglet <b>À propos</b>.</span></li>
+          <li><span>Active <b>Modifier les panneaux</b>, puis clique sur le gros <kbd>+</kbd>.</span></li>
+          <li><span>Choisis <b>Ajouter un panneau de texte ou d'image</b>, mets ton image, puis un texte ou un lien en dessous.</span></li>
+          <li><span>Clique sur <b>Envoyer</b>, et recommence pour le panneau suivant.</span></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer>Pancarte, un outil de <a href="../">La Régie</a> · <a href="/">rflh.fr</a> · Une question ou un souci ? <a href="../#aide">Écris-moi ou viens sur le Discord</a> · Pas affilié à Twitch.</footer>
+
+  <div id="toast" role="status"></div>
+  <script src="../../script.js"></script>
+  <script src="../commun/toile.js"></script>
+  <script src="pancarte.js"></script>
+</body>
+</html>

@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La Régie — outils gratuits pour streamers | rflh.fr</title>
-  <meta name="description" content="La Régie : les outils gratuits de rflh.fr pour embellir ton live dans OBS. Chat stylé, musique Spotify, écrans de pause, alertes, messages, partenaires, objectifs et sondages.">
+  <meta name="description" content="La Régie : les outils gratuits de rflh.fr pour embellir ton live dans OBS. Chat stylé, musique Spotify, écrans de pause, alertes, messages, partenaires, objectifs, sondages, planning et panneaux Twitch.">
   <link rel="canonical" href="https://www.rflh.fr/regie/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="rflh.fr">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://www.rflh.fr/regie/">
   <meta property="og:title" content="La Régie : outils gratuits pour streamers">
-  <meta property="og:description" content="TalkBox, QueueBeat, Strike a Pause, Ovation, Pssst, Big Up, Crescendo et Verdict : 8 overlays OBS gratuits, sans compte.">
+  <meta property="og:description" content="8 overlays OBS gratuits (chat, musique, alertes, sondages…) et 2 outils pour préparer ta chaîne. Sans compte.">
   <meta property="og:image" content="https://www.rflh.fr/regie/img/apercu.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -268,6 +268,19 @@
     .mini-sondage span::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; background: var(--c); opacity: .45; animation: ms 5s ease-in-out infinite alternate; width: var(--a); z-index: 0; }
     .mini-sondage span em { position: relative; font-style: normal; z-index: 1; }
     @keyframes ms { to { width: var(--b); } }
+    /* Source Line-up : mini planning */
+    .s-lineup { background: #f5ead9; background-image: radial-gradient(rgba(62,52,40,.12) 1.5px, transparent 1.5px); background-size: 12px 12px; display: grid; place-items: center; }
+    .mini-plan { width: 80%; display: grid; gap: 5px; }
+    .mini-plan b { font: 400 15px 'Bagel Fat One', sans-serif; color: #3e3428; }
+    .mini-plan span { display: flex; align-items: center; gap: 7px; background: #fffaf1; border: 2px solid #3e3428; border-radius: 7px; box-shadow: 2px 2px 0 #3e3428; padding: 2px 6px; font: 600 11px 'Fredoka', sans-serif; color: #3e3428; animation: mp 6s ease-in-out infinite; animation-delay: var(--d); }
+    .mini-plan span i { font-style: normal; background: #9147ff; color: #fff; border-radius: 4px; padding: 0 4px; font-weight: 700; font-size: 10px; }
+    .mini-plan span em { margin-left: auto; font-style: normal; font-size: 10px; opacity: .7; }
+    @keyframes mp { 0%, 100% { transform: none; } 8% { transform: translateX(4px); } 16% { transform: none; } }
+    /* Source Pancarte : panneaux */
+    .s-pancarte { background: #18181b; display: grid; place-content: center; gap: 7px; grid-template-columns: repeat(2, 108px); }
+    .mini-pan { display: flex; align-items: center; gap: 6px; height: 34px; background: #fffaf1; border: 2px solid #3e3428; border-radius: 8px; box-shadow: 3px 3px 0 #000; padding: 0 6px; font: 400 12px 'Bagel Fat One', sans-serif; color: #3e3428; animation: mpa 5s ease-in-out infinite; animation-delay: var(--d); }
+    .mini-pan i { font-style: normal; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--c); border: 2px solid #3e3428; font-size: 12px; }
+    @keyframes mpa { 0%, 100% { transform: none; } 10% { transform: translateY(-3px) rotate(-1deg); } 20% { transform: none; } }
     /* Source « bientôt » : mire */
     .s-mire { background: linear-gradient(90deg, #c0c0c0 0 14.28%, #c0c000 0 28.57%, #00c0c0 0 42.85%, #00c000 0 57.14%, #c000c0 0 71.42%, #c00000 0 85.71%, #0000c0 0); }
     .s-mire::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: linear-gradient(90deg, #0000c0 0 14.28%, #111 0 28.57%, #c000c0 0 42.85%, #111 0 57.14%, #00c0c0 0 71.42%, #111 0 85.71%, #c0c0c0 0); }
@@ -739,6 +752,53 @@
     </div>
 
     <p class="note-yt"><span class="pf pf-youtube">YouTube</span><span>Tu streames sur YouTube ? <b>Strike a Pause</b>, <b>Pssst</b> et <b>Big Up</b> marchent déjà pour toi. TalkBox, QueueBeat, Ovation, Crescendo et Verdict sont pour Twitch, pas encore disponibles sur YouTube.</span></p>
+
+    <div class="section-title"><h2>Hors antenne</h2><code>PRÉPARATION · 2 OUTILS</code></div>
+    <div class="multiview">
+      <a class="source" href="line-up/">
+        <div class="monitor">
+          <div class="mon-head"><span class="tally">PRÉPA 1 · LINE-UP</span><span>PLANNING</span></div>
+          <div class="glass">
+            <div class="content s-lineup" aria-hidden="true">
+              <div class="mini-plan"><b>Mes lives de la semaine</b><span style="--d:0s"><i>MAR</i>Minecraft<em>20h00</em></span><span style="--d:-1.5s"><i>JEU</i>Rocket League<em>20h00</em></span><span style="--d:-3s"><i>SAM</i>Fortnite<em>15h00</em></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <h3>Line-up <span class="tag">Nouveau</span></h3>
+          <p class="plateformes"><span class="pf pf-twitch">Twitch</span><span class="pf pf-youtube">YouTube</span></p>
+          <p>L'image du planning de ta semaine de lives.</p>
+          <ul class="feats">
+            <li>Carré, large ou story, en 5 thèmes</li>
+            <li>Le message Discord d'annonce, prêt à copier</li>
+            <li>Les heures s'adaptent au fuseau de chaque membre</li>
+          </ul>
+          <span class="take">PRÉPARER →</span>
+        </div>
+      </a>
+      <a class="source" href="pancarte/">
+        <div class="monitor">
+          <div class="mon-head"><span class="tally">PRÉPA 2 · PANCARTE</span><span>PANNEAUX</span></div>
+          <div class="glass">
+            <div class="content s-pancarte" aria-hidden="true">
+              <span class="mini-pan" style="--c:#9147ff;--d:0s"><i>👋</i>À propos</span><span class="mini-pan" style="--c:#ff5fa2;--d:-1.2s"><i>💬</i>Discord</span>
+              <span class="mini-pan" style="--c:#3da5ff;--d:-2.4s"><i>📜</i>Règles</span><span class="mini-pan" style="--c:#2ecc71;--d:-3.6s"><i>📅</i>Planning</span>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <h3>Pancarte <span class="tag">Nouveau</span></h3>
+          <p class="plateformes"><span class="pf pf-twitch">Twitch</span></p>
+          <p>Les panneaux de ta page Twitch.</p>
+          <ul class="feats">
+            <li>À propos, Discord, Règles… ou ton texte à toi</li>
+            <li>5 thèmes, une couleur par panneau si tu veux</li>
+            <li>Tout télécharger d'un coup en .zip</li>
+          </ul>
+          <span class="take">PRÉPARER →</span>
+        </div>
+      </a>
+    </div>
 
     <section class="fans" aria-labelledby="fans-titre">
       <div class="fans-tete">

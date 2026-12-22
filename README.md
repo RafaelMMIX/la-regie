@@ -26,6 +26,13 @@
 <a href="regie/crescendo"><img src="docs/outil-crescendo.png" alt="Crescendo : une jauge d'objectif qui monte toute seule" width="100%"></a>
 <a href="regie/verdict"><img src="docs/outil-verdict.png" alt="Verdict : un sondage lancé depuis ton chat" width="100%"></a>
 
+### 🛠️ Hors antenne
+
+Deux outils pour préparer ta chaîne, en dehors du live :
+
+<a href="regie/line-up"><img src="docs/outil-line-up.png" alt="Line-up : l'image du planning de tes lives" width="100%"></a>
+<a href="regie/pancarte"><img src="docs/outil-pancarte.png" alt="Pancarte : les panneaux de ta page Twitch" width="100%"></a>
+
 <div align="center">
 
 **Clique sur un outil pour voir son code.** Chacun a son propre dossier.
@@ -77,7 +84,7 @@ Le code est public pour que tu puisses vérifier toi-même. Ce sont de **simples
 | `accounts.spotify.com`, `api.spotify.com` | lire ta musique | QueueBeat |
 | `fonts.googleapis.com` | les polices | tous |
 
-Pssst ne contacte **aucun** site à part les polices. Big Up charge en plus les logos que **tu** as choisis.
+Pssst, Line-up et Pancarte ne contactent **aucun** site à part les polices : les images sont dessinées dans ton navigateur. Big Up charge en plus les logos que **tu** as choisis.
 </details>
 
 <br>
@@ -151,7 +158,9 @@ Un outil qui bug, un réglage introuvable, une idée ou juste un petit mot : **e
 | [`regie/big-up`](regie/big-up) | 🙌 Big Up |
 | [`regie/crescendo`](regie/crescendo) | 📈 Crescendo |
 | [`regie/verdict`](regie/verdict) | 🗳️ Verdict |
-| [`regie/commun`](regie/commun) | 🎨 la personnalisation, partagée par tous les outils |
+| [`regie/line-up`](regie/line-up) | 📅 Line-up (hors antenne) |
+| [`regie/pancarte`](regie/pancarte) | 🪧 Pancarte (hors antenne) |
+| [`regie/commun`](regie/commun) | 🎨 la personnalisation et le dessin des images, partagés par les outils |
 | [`regie/ils-lutilisent`](regie/ils-lutilisent) | 📺 le bandeau « Ils utilisent La Régie » (PHP) |
 | [`regie/index.html`](regie/index.html) | 🎛️ la page de La Régie |
 
