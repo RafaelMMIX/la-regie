@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La Régie — outils gratuits pour streamers | rflh.fr</title>
+<link rel="canonical" href="https://www.rflh.fr/fr/regie/">
+<link rel="alternate" hreflang="fr" href="https://www.rflh.fr/fr/regie/">
+<link rel="alternate" hreflang="en" href="https://www.rflh.fr/en/regie/">
+<link rel="alternate" hreflang="x-default" href="https://www.rflh.fr/fr/regie/">
   <meta name="description" content="La Régie : les outils gratuits de rflh.fr pour embellir ton live dans OBS. Chat stylé, musique Spotify, écrans de pause, alertes, messages, partenaires, objectifs, sondages, planning et panneaux Twitch.">
-  <link rel="canonical" href="https://www.rflh.fr/regie/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="rflh.fr">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:url" content="https://www.rflh.fr/regie/">
+  <meta property="og:url" content="https://www.rflh.fr/fr/regie/">
   <meta property="og:title" content="La Régie : outils gratuits pour streamers">
   <meta property="og:description" content="8 overlays OBS gratuits (chat, musique, alertes, sondages…) et 2 outils pour préparer ta chaîne. Sans compte.">
   <meta property="og:image" content="https://www.rflh.fr/regie/img/apercu.png">
@@ -359,6 +362,23 @@
     .fan-outils i { width: 9px; height: 9px; border-radius: 50%; }
     .o-talkbox { background: #b48cff; } .o-queuebeat { background: #1db954; } .o-strike-a-pause { background: var(--jaune); } .o-ovation { background: #ff5fa2; } .o-pssst { background: #3da5ff; } .o-big-up { background: #ff8a3d; } .o-crescendo { background: #a873ff; } .o-verdict { background: #14b8a6; }
     .fan.vide { opacity: .45; }
+    /* Objectif : 50 streamers */
+    .objectif { margin-top: 22px; background: var(--card); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 7px 7px 0 var(--violet); padding: 18px 22px 16px; }
+    .obj-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 10px 20px; flex-wrap: wrap; margin-bottom: 12px; }
+    .obj-titre { font: 400 22px var(--police-titre, 'Bagel Fat One'), sans-serif; }
+    .obj-titre b { color: var(--violet); font-weight: 400; }
+    .obj-compte { font: 700 16px var(--mono); white-space: nowrap; }
+    .obj-compte b { font-size: 26px; }
+    .obj-barre { position: relative; height: 28px; background: #f5ead9; border: 4px solid var(--ink); border-radius: 999px; overflow: hidden; }
+    .obj-barre i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 999px; border-right: 4px solid var(--ink);
+      background: repeating-linear-gradient(-45deg, var(--violet) 0 14px, #a873ff 14px 28px); background-size: 40px 40px;
+      transition: width 1.4s cubic-bezier(.3, 1.2, .5, 1); animation: obj-raies 1.2s linear infinite; }
+    .obj-barre i.vide { border-right: 0; }
+    @keyframes obj-raies { to { background-position: 40px 0; } }
+    .obj-bas { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+    .obj-bas p { margin: 0; font-size: 15px; line-height: 1.45; flex: 1 1 320px; }
+    .obj-bas .rejoindre { font-size: 13px; padding: 8px 12px; }
+    @media (prefers-reduced-motion: reduce) { .obj-barre i { animation: none; transition: none; } }
     .fan.vide .fan-photo { background: transparent; border-style: dashed; color: #f5ead9; box-shadow: none; }
     .fans-legende { margin: 12px 4px 0; font-size: 14px; opacity: .75; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
     .fans-legende i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
@@ -465,44 +485,23 @@
       <li class="groupe" style="--i:1">
         <button type="button" class="menu-lien groupe-titre" aria-expanded="false" aria-controls="sous-moi">Moi</button>
         <ul class="sous-menu" id="sous-moi">
-          <li><a class="rouge" href="../moi.html"><b>Qui je suis</b><small>Mes compétences et mon point faible</small></a></li>
-          <li><a class="bleu" href="../entourage.html"><b>Mon entourage</b><small>Ceux qui m'aident</small></a></li>
+          <li><a class="rouge" href="../moi.html"><b>Qui suis-je ?</b><small>Mon parcours et mes compétences</small></a></li>
           <li><a class="jaune" href="../jeux.html"><b>Salle de jeux</b><small>Mes jeux et un Snake</small></a></li>
           <li><a class="vert" href="../moi.html#partenaires"><b>Mes partenaires</b><small>Mon code Instant Gaming</small></a></li>
+          <li><a class="bleu" href="../membres/index.html"><b>Ma communauté</b><small>Les profils de la commu</small></a></li>
         </ul>
       </li>
       <li class="groupe" style="--i:2">
         <button type="button" class="menu-lien groupe-titre" aria-expanded="false" aria-controls="sous-creations">Créations</button>
         <ul class="sous-menu" id="sous-creations">
-          <li><a class="vert" href="../projets.html"><b>Projets</b><small>NSI Hub et la suite</small></a></li>
-          <li><a class="rouge" href="../roblox.html"><b>Jeux Roblox</b><small>CUT THE WORLD en création</small></a></li>
-          <li><a class="jaune" href="../studio.html"><b>rflh Studio</b><small>Mon studio de jeux Roblox</small></a></li>
-          <li><a class="bleu" href="../musee.html"><b>Musée des idées</b><small>Mes idées et mes anciens projets</small></a></li>
+          <li><a class="vert" href="../projets.html"><b>Projets</b><small>NSI Hub, La Régie et les autres</small></a></li>
+          <li><a class="jaune" href="../studio.html"><b>rflh Studio</b><small>Claw Kingdom, mon jeu Roblox</small></a></li>
+          <li><a class="bleu" href="../guide-discord/index.html"><b>Trousseau</b><small>Monter ton serveur Discord</small></a></li>
         </ul>
       </li>
-      <li class="groupe" style="--i:3">
-        <button type="button" class="menu-lien groupe-titre" aria-expanded="false" aria-controls="sous-communaute">Communauté</button>
-        <ul class="sous-menu" id="sous-communaute">
-          <li><a class="bleu" href="../discord.html"><b>Serveur Discord</b><small>Rejoins rflh.fr</small></a></li>
-          <li><a class="rouge" href="../discord/confession.html"><b>Le confessionnal</b><small>Confie-toi, anonymement</small></a></li>
-          <li><a class="jaune" href="../livre/index.html"><b>Livre d'or</b><small>Laisse ta page</small></a></li>
-          <li><a class="bleu" href="../extension/index.html"><b>L'extension</b><small>Les notifs du site</small></a></li>
-          <li><a class="vert" href="../membres/index.html"><b>Les membres</b><small>Les profils de la commu</small></a></li>
-          <li><a class="vert" href="https://www.twitch.tv/rflhz" target="_blank" rel="noopener"><b>Twitch</b><small>Mes lives</small></a></li>
-          <li><a class="jaune" href="https://x.com/rflhnz" target="_blank" rel="noopener"><b>X</b><small>@rflhnz</small></a></li>
-        </ul>
-      </li>
-      <li class="groupe" style="--i:4">
-        <button type="button" class="menu-lien groupe-titre" aria-expanded="false" aria-controls="sous-autre">Autre</button>
-        <ul class="sous-menu" id="sous-autre">
-          <li><a class="jaune" href="../raclette.html"><b>Compteur à raclette</b><small>Mon score de décembre</small></a></li>
-          <li><a class="rouge" href="../calendrier.html"><b>Calendrier de l'Avent</b><small>Une case par jour</small></a></li>
-          <li><a class="bleu" href="../colis.html"><b>Où est mon tél ?</b><small>Le chrono du colis perdu</small></a></li>
-        </ul>
-      </li>
-      <li style="--i:5"><a class="menu-lien menu-pro" href="../creation/index.html">Ton site</a></li>
-      <li style="--i:6"><a class="menu-lien" href="/regie/" aria-current="page">La Régie</a></li>
-      <li style="--i:7"><a class="menu-lien" href="../contact.html">Contact</a></li>
+      <li style="--i:3"><a class="menu-lien menu-pro" href="../creation/index.html">Ton site</a></li>
+      <li style="--i:4"><a class="menu-lien" href="/regie/" aria-current="page">La Régie</a></li>
+      <li style="--i:5"><a class="menu-lien" href="../contact.html">Contact</a></li>
     </ul>
   </nav>
 </header>
@@ -812,6 +811,17 @@
       <p class="fans-legende" id="fans-legende">
         <span><i class="o-talkbox"></i>TalkBox</span><span><i class="o-queuebeat"></i>QueueBeat</span><span><i class="o-strike-a-pause"></i>Strike a Pause</span><span><i class="o-ovation"></i>Ovation</span><span><i class="o-pssst"></i>Pssst</span><span><i class="o-big-up"></i>Big Up</span><span><i class="o-crescendo"></i>Crescendo</span><span><i class="o-verdict"></i>Verdict</span>
       </p>
+      <div class="objectif" role="group" aria-labelledby="obj-titre">
+        <div class="obj-tete">
+          <span class="obj-titre" id="obj-titre">🎯 Objectif : partenariat avec <b>French.gg</b></span>
+          <span class="obj-compte"><b id="obj-n">…</b> / 50 streamers</span>
+        </div>
+        <div class="obj-barre" role="progressbar" aria-label="Streamers qui utilisent La Régie" aria-valuemin="0" aria-valuemax="50" id="obj-barre"><i id="obj-rempli" class="vide"></i></div>
+        <div class="obj-bas">
+          <p id="obj-texte">À 50 streamers qui utilisent La Régie, on pourra proposer un partenariat à French.gg. Tu utilises un outil ? Ajoute ta chaîne, chaque streamer compte !</p>
+          <button type="button" class="rejoindre" id="obj-rejoindre">+ J'EN FAIS PARTIE</button>
+        </div>
+      </div>
     </section>
 
     <dialog class="form-fan" id="form-fan" aria-labelledby="form-fan-titre">
@@ -906,7 +916,7 @@
     </section>
   </div>
 
-  <footer>La Régie, par <a href="/">rflh.fr</a> · <a href="https://twitch.tv/rflhz">twitch.tv/rflhz</a> · Pas affilié à Twitch ni à Spotify.</footer>
+  <footer>La Régie, par <a href="/">rflh.fr</a> · <a href="https://twitch.tv/rflhz">twitch.tv/rflhz</a> · Pas affilié à Twitch ni à Spotify.<br><a href="/mentions-legales.html">Mentions légales</a> · <a href="/confidentialite.html">Confidentialité</a></footer>
   <div id="toast" role="status"></div>
   <script src="../script.js"></script>
   <script>
@@ -1027,7 +1037,24 @@
         fetch('ils-lutilisent/streams/streams.json', { cache: 'no-store' })
           .then((r) => (r.ok ? r.json() : { streams: [] }))
           .catch(() => ({ streams: [] }))
-          .then((d) => remplir(Array.isArray(d && d.streams) ? d.streams.filter((s) => s && /^[a-z0-9_]{3,25}$/.test(s.chaine)) : []));
+          .then((d) => {
+            const liste = Array.isArray(d && d.streams) ? d.streams.filter((s) => s && /^[a-z0-9_]{3,25}$/.test(s.chaine)) : [];
+            remplir(liste);
+            objectif(liste.length);
+          });
+
+        // L'objectif : 50 streamers pour proposer un partenariat à French.gg
+        function objectif(n) {
+          const BUT = 50;
+          document.getElementById('obj-n').textContent = n;
+          document.getElementById('obj-barre').setAttribute('aria-valuenow', Math.min(n, BUT));
+          const rempli = document.getElementById('obj-rempli');
+          rempli.classList.toggle('vide', n === 0);
+          requestAnimationFrame(() => requestAnimationFrame(() => { rempli.style.width = Math.max(n ? 6 : 0, Math.min(100, (n / BUT) * 100)) + '%'; }));
+          if (n >= BUT) document.getElementById('obj-texte').textContent = 'Objectif atteint, merci à tous ! 🎉 La demande de partenariat avec French.gg est en route.';
+          else if (n) document.getElementById('obj-texte').textContent = `Plus que ${BUT - n} streamer${BUT - n > 1 ? 's' : ''} pour proposer un partenariat à French.gg ! Tu utilises un outil ? Ajoute ta chaîne, chaque streamer compte.`;
+        }
+        document.getElementById('obj-rejoindre').addEventListener('click', () => document.getElementById('ouvrir-fan').click());
 
         // La fenêtre d'inscription
         const dlg = document.getElementById('form-fan');
